@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Censo doméstico del EGHD · v2.7</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Censo doméstico del EGHD · v2.8</title>
 <style>
 :root{--az:#4C78A8;--vd:#2E7D32;--mo:#7E57C2;--rj:#C44E52;--gr:#6b7280;--bg:#f7f7f8;--bd:#e3e3e8}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ footer{color:var(--gr);font-size:12px;text-align:center;padding:24px}
 </head>
 <body>
 <header>
-  <h1>Censo doméstico del EGHD · versión 2.7</h1>
+  <h1>Censo doméstico del EGHD · versión 2.8</h1>
   <p>Instrumento de captura. Todo queda en este navegador: nada se envía a ningún servidor. <span id="saved"></span></p>
   <nav id="nav"></nav>
 </header>
@@ -148,11 +149,15 @@ footer{color:var(--gr);font-size:12px;text-align:center;padding:24px}
   <div id="checks"></div>
   <div class="kpi" id="kpi"></div>
   <div class="card"><h3>Perfil de frontera</h3><div id="perfil"></div></div>
+  <div class="card"><h3>Red doméstica de cuentas y equipos</h3>
+    <p class="sub">Relaciona el rol titular de cada cuenta con los equipos donde se declara una sesión y con el rol de quien usa cada equipo. Describe dependencias y sesiones declaradas; no mide tráfico ni actividad.</p>
+    <div id="red_cuentas"></div>
+  </div>
   <div class="card">
     <h3>Exportar</h3>
-    <p class="sub" style="margin:0 0 10px">El JSON es el archivo canónico: contiene todo, incluidas las preguntas abiertas. Los CSV son para abrirlos en Excel.</p>
+    <p class="sub" style="margin:0 0 10px">El JSON es el archivo canónico: contiene todo, incluidas las preguntas abiertas. Los cinco CSV separan los registros y la relación entre cuentas y equipos.</p>
     <button class="act" onclick="exportJSON()">Descargar JSON</button>
-    <button class="act sec" onclick="exportCSV()">Descargar CSV (4 archivos)</button>
+    <button class="act sec" onclick="exportCSV()">Descargar CSV (5 archivos)</button>
     <button class="act sec" onclick="loadJSON()">Cargar un JSON guardado</button>
     <input type="file" id="fin" accept=".json" style="display:none">
   </div>
@@ -160,11 +165,11 @@ footer{color:var(--gr);font-size:12px;text-align:center;padding:24px}
   <button class="act sec" onclick="if(confirm('¿Borrar todo lo capturado en este navegador?')){localStorage.removeItem(KEY);location.reload()}">Borrar todo</button></div>
 </section>
 
-<footer>Instrumento del proyecto «Cartografía situada del EGHD» · v2.7 · diciembre de 2026</footer>
+<footer>Instrumento del proyecto «Cartografía situada del EGHD» · v2.8 · diciembre de 2026</footer>
 </main>
 
 <script>
-const KEY="eghd_censo_v27";
+const KEY="eghd_censo_v27"; // Conserva los censos locales guardados por la versión anterior.
 const NS="no sé";
 const FAM=["PC","MOVIL","INFRA","ELECTRO","IOT","INTEL","OTRO"];
 const FAMD={PC:"computadora de escritorio o portátil",MOVIL:"teléfono, tableta, reloj",INFRA:"módem, enrutador, extensor, NAS, impresora de red",ELECTRO:"electrodoméstico u objeto que ya existía sin conexión: televisor, refrigerador, lavadora",IOT:"objeto que nació conectado: cámara, foco, sensor, purificador",INTEL:"asistente de voz o pantalla inteligente",OTRO:"no encaja o no se sabe qué es"};
@@ -201,7 +206,11 @@ function renderCtx(){$("#ctx").innerHTML=CTXF.map(f=>{const[k,lab,h,t,o]=f;const
  return `<div><label>${lab}${h?`<span class="hint">${h}</span>`:""}</label>${inp}</div>`}).join("");}
 
 /* ---------- dispositivos ---------- */
-function addDev(origen){const n=D.devs.length+1;D.devs.push({id:"D"+String(n).padStart(2,"0"),origen:origen,nombre:origen==="entrada"?"Equipo del proveedor":"",familia:origen==="entrada"?"INFRA":"",ubicacion:"",visto_en_router:origen==="router"?"solo en el enrutador":"",funciona_sin_internet:"",propiedad:"",usuario:"",interfaz:"",inspeccionar:"",sensores:{},actualizaciones:"",anio:"",cuenta_sistema:"",notas:""});save();render();}
+function addDev(origen){let n=1;while(D.devs.some(d=>d.id==="D"+String(n).padStart(2,"0")))n++;
+ D.devs.push({id:"D"+String(n).padStart(2,"0"),origen:origen,nombre:origen==="entrada"?"Equipo del proveedor":"",familia:origen==="entrada"?"INFRA":"",ubicacion:"",visto_en_router:origen==="router"?"solo en el enrutador":"",funciona_sin_internet:"",propiedad:"",usuario:"",interfaz:"",inspeccionar:"",sensores:{},actualizaciones:"",anio:"",cuenta_sistema:"",notas:""});save();render();}
+function removeDev(i){const[d]=D.devs.splice(i,1);if(!d)return;
+ D.plats.forEach(p=>(p.cuentas||[]).forEach(c=>{c.disp=(c.disp||"").split(";").map(x=>x.trim()).filter(x=>x&&x!==d.id).join("; ");if(c.usuarios_por_dispositivo)delete c.usuarios_por_dispositivo[d.id]}));
+ D.lines.forEach(l=>{if(l.dispositivo===d.id)l.dispositivo=""});save();render();}
 const SEG=d=>{const c=d.como_llego||"";return !!c&&c!=="comprado nuevo para quien lo usa"};
 const ESINFRA=d=>d.familia==="INFRA";
 const NOINFRA=d=>d.familia&&d.familia!=="INFRA";
@@ -239,7 +248,7 @@ function renderDevs(){
  for(const grp of [["entrada","#devs_entrada"],["memoria","#devs"],["router","#devs_router"]]){
   const [og,sl]=grp; const list=D.devs.filter(d=>d.origen===og);
   $(sl).innerHTML=list.length?list.map(d=>{const i=D.devs.indexOf(d);
-  return `<div class="card"><h3><span>${d.id} · ${esc(d.nombre||"sin nombre")}</span><button class="del" onclick="D.devs.splice(${i},1);save();render()">quitar</button></h3>
+  return `<div class="card"><h3><span>${d.id} · ${esc(d.nombre||"sin nombre")}</span><button class="del" onclick="removeDev(${i})">quitar</button></h3>
   <div class="grid">`+DEVF.filter(f=>!f[5]||f[5](d)).map(f=>{const[k,lab,h,t,o]=f;const v=d[k]||"";
    let inp;
    if(t==="famsel")inp=sel(v,[""].concat(FAM.map(x=>[x,x+" — "+FAMD[x]])),`set('devs.${i}.familia',this.value)`);
@@ -298,10 +307,14 @@ function cuentasDeDispositivo(d,i){
  D.plats.forEach((p,pi)=>{if(p.usa==="no")return;
   (p.cuentas||[]).forEach((c,j)=>{const lab=p.id+" c"+(j+1)+" · "+(p.plataforma||"").split(" (")[0].trim()+(c.etiqueta?" «"+c.etiqueta+"»":"")+(c.rol?" · "+c.rol:"");
    const on=(c.disp||"").split(";").map(s=>s.trim()).includes(d.id);
-   (on?en:libres).push({pi:pi,j:j,lab:lab})})});
+   (on?en:libres).push({pi:pi,j:j,lab:lab,c:c})})});
  const nuevas=D.plats.map((p,pi)=>({pi:pi,lab:p.id+" · "+(p.plataforma||"sin nombre").split(" (")[0].trim()})).filter(x=>D.plats[x.pi].usa!=="no");
  return `<label style="margin-top:11px">Cuentas abiertas en este aparato <b>(${en.length})</b><span class="hint">con el aparato en la mano: ¿qué sesiones están iniciadas <i>aquí</i>? No todas las de la casa</span></label>
-  <div class="chips">`+(en.length?en.map(x=>`<span class="chip on" onclick="togCta(${x.pi},${x.j},'${d.id}')" title="quitar">${esc(x.lab)} ×</span>`).join(""):`<span class="sub">Ninguna declarada todav\u00eda.</span>`)+`</div>
+  <div>`+(en.length?en.map(x=>`<div class="card" style="padding:9px;margin:7px 0">
+   <div class="chips"><span class="chip on" onclick="togCta(${x.pi},${x.j},'${d.id}')" title="quitar">${esc(x.lab)} ×</span></div>
+   <label style="margin-top:7px">¿Qué roles usan esta cuenta en este equipo?<span class="hint">No necesariamente quien es titular de la cuenta ni quien usa el equipo. Usa roles, no nombres propios; marca «no sé» si no se puede determinar.</span></label>
+   <div class="chips">${rolesHogar().map((r,ri)=>`<span class="chip ${usuariosCuentaEnEquipo(x.c,d.id).includes(r)?"on":""}" onclick="toggleUsuarioCuenta(${x.pi},${x.j},'${d.id}',${ri})">${esc(r)}</span>`).join("")}</div>
+   </div>`).join(""):`<span class="sub">Ninguna declarada todavía.</span>`)+`</div>
   <div style="display:flex;gap:7px;margin-top:7px;flex-wrap:wrap">
    <select class="s" style="flex:1;min-width:230px" onchange="addCtaDev(${i},this.value);this.value=''">
     <option value="">+ añadir una cuenta a este aparato…</option>
@@ -313,7 +326,23 @@ function addCtaDev(i,val){if(!val)return;const d=D.devs[i];const[pi,j]=val.split
  if(j==="new"){p.cuentas.push({etiqueta:"",rol:"",fuera:"",disp:d.id});save();render();return}
  togCta(+pi,+j,d.id);}
 function togCta(i,j,id){const c=D.plats[i].cuentas[j];const a=(c.disp||"").split(";").map(s=>s.trim()).filter(Boolean);
- const k=a.indexOf(id);k<0?a.push(id):a.splice(k,1);c.disp=a.join("; ");save();render();}
+ const k=a.indexOf(id);if(k<0)a.push(id);else{a.splice(k,1);if(c.usuarios_por_dispositivo)delete c.usuarios_por_dispositivo[id]}
+ c.disp=a.join("; ");save();render();}
+function rolesHogar(){
+ const roles=(D.ctx.habitantes_roles||"").split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+ return [...new Set((roles.length?roles:["adulto 1","adulto 2","menor"]).concat([NS]))];
+}
+function usuariosCuentaEnEquipo(c,id){
+ const usuarios=c.usuarios_por_dispositivo||{};
+ return Array.isArray(usuarios[id])?usuarios[id]:[];
+}
+function toggleUsuarioCuenta(pi,ci,id,ri){
+ const c=D.plats[pi].cuentas[ci],rol=rolesHogar()[ri],usuarios=usuariosCuentaEnEquipo(c,id);
+ const n=usuarios.includes(rol)?usuarios.filter(x=>x!==rol):rol===NS?[NS]:usuarios.filter(x=>x!==NS).concat([rol]);
+ if(!c.usuarios_por_dispositivo||typeof c.usuarios_por_dispositivo!=="object"||Array.isArray(c.usuarios_por_dispositivo))c.usuarios_por_dispositivo={};
+ if(n.length)c.usuarios_por_dispositivo[id]=n;else delete c.usuarios_por_dispositivo[id];
+ save();render();
+}
 function sesiones(){const m={};D.plats.filter(p=>p.usa==="s\u00ed").forEach(p=>p.cuentas.forEach(c=>(c.disp||"").split(";").map(s=>s.trim()).filter(Boolean).forEach(id=>{(m[id]=m[id]||new Set()).add(p.id)})));return m;}
 
 /* ---------- líneas ---------- */
@@ -346,7 +375,13 @@ function autoQ(){const q=[];
  D.devs.forEach(d=>{SENS.forEach(s=>{if(d.sensores[s]===NS)q.push({ref:d.id+" "+(d.nombre||""),campo:"Sensor: "+s})});if(d.visto_en_router===NS)q.push({ref:d.id,campo:"¿Aparece en el enrutador?"})});
  D.plats.forEach(p=>{if(p.usa===NS)q.push({ref:p.id+" "+p.plataforma,campo:"¿Se usa?"});
   ["accede_mediante","linea_respaldo","metodo_respaldo","estado"].forEach(k=>{if(p[k]===NS)q.push({ref:p.id+" "+p.plataforma,campo:k})});
-  p.cuentas.forEach((c,j)=>{if(c.fuera===NS)q.push({ref:p.id+" cuenta "+(j+1),campo:"¿Compartida fuera del hogar?"});if(c.rol===NS)q.push({ref:p.id+" cuenta "+(j+1),campo:"De quién es"})})});
+  p.cuentas.forEach((c,j)=>{
+   if(c.fuera===NS)q.push({ref:p.id+" cuenta "+(j+1),campo:"¿Compartida fuera del hogar?"});
+   if(c.rol===NS)q.push({ref:p.id+" cuenta "+(j+1),campo:"De quién es"});
+   [...new Set((c.disp||"").split(";").map(id=>id.trim()).filter(Boolean))].forEach(id=>{
+    if(usuariosCuentaEnEquipo(c,id).includes(NS))q.push({ref:p.id+" cuenta "+(j+1)+" · "+id,campo:"Roles que usan esta cuenta en el equipo"});
+   });
+  })});
  D.lines.forEach(l=>LINF.forEach(f=>{if(l[f[0]]===NS)q.push({ref:l.id+" "+(l.compania||""),campo:f[1]})}));
  D.devs.filter(d=>d.origen==="router").forEach(d=>q.push({ref:d.id,campo:"Cliente no reconocido en el enrutador"}));
  return q;}
@@ -372,7 +407,11 @@ function indices(){const dv=D.devs,n=dv.length;
  const nsCount=()=>{let c=0,t=0;
   const chk=v=>{t++;if(v===NS)c++};
   dv.forEach(d=>{DEVF.filter(f=>!f[5]||f[5](d)).forEach(f=>chk(d[f[0]]));chk(d.visto_en_router);SENS.forEach(s=>chk(d.sensores[s]))});
-  us.forEach(p=>{["accede_mediante","linea_respaldo","metodo_respaldo","estado"].forEach(k=>chk(p[k]));p.cuentas.forEach(cc=>{chk(cc.rol);chk(cc.fuera)})});
+  us.forEach(p=>{["accede_mediante","linea_respaldo","metodo_respaldo","estado"].forEach(k=>chk(p[k]));p.cuentas.forEach(cc=>{
+   chk(cc.rol);chk(cc.fuera);
+   [...new Set((cc.disp||"").split(";").map(id=>id.trim()).filter(Boolean))].forEach(id=>
+    chk(usuariosCuentaEnEquipo(cc,id).includes(NS)?NS:""));
+  })});
   D.lines.forEach(l=>LINF.forEach(f=>chk(l[f[0]])));
   return [c,t]};
  const[nsc,nst]=nsCount();
@@ -471,20 +510,75 @@ function renderKPI(){const I=indices();
  rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><span class="st">${r[2]}</span></td></tr>`).join("")+`</tbody></table>
  <p class="sub" style="margin:10px 0 0">Ninguna cifra de esta tabla autoriza porcentajes sobre ninguna población: un hogar es un caso.</p>`;}
 
+/* ---------- red de cuentas y equipos ---------- */
+function cuentasPorEquipo(){
+ return D.plats.filter(p=>p.usa==="sí").flatMap(p=>(p.cuentas||[]).map((c,j)=>{
+  const equipos=[...new Set((c.disp||"").split(";").map(id=>id.trim()).filter(id=>
+   D.devs.some(d=>d.id===id&&d.familia!=="INFRA")))];
+  return {p:p,c:c,j:j,id:p.id+"-C"+String(j+1).padStart(2,"0"),equipos:equipos};
+ }));
+}
+function renderRedCuentas(){
+ const destino=$("#red_cuentas"),cuentas=cuentasPorEquipo();
+ const equipos=D.devs.filter(d=>d.familia!=="INFRA");
+ const rol=v=>v||"sin declarar";
+ const resumen=equipos.map(d=>{
+  const asociadas=cuentas.filter(a=>a.equipos.includes(d.id));
+  const plataformas=new Set(asociadas.map(a=>a.p.id));
+  const compartidas=asociadas.filter(a=>a.equipos.length>1).length;
+  const titulares=[...new Set(asociadas.map(a=>a.c.rol).filter(Boolean))];
+  const usuarios=[...new Set(asociadas.flatMap(a=>usuariosCuentaEnEquipo(a.c,d.id)))];
+  const lineas=D.lines.filter(l=>l.dispositivo===d.id);
+  const recuperaciones=lineas.flatMap(l=>D.plats.filter(p=>p.usa==="sí"&&p.linea_respaldo===l.id).map(p=>p.id));
+  return `<tr><td>${esc(d.id)} · ${esc(d.nombre||"sin nombre")}</td>
+   <td>${esc(d.usuario||"sin declarar")}</td><td>${asociadas.length}</td><td>${plataformas.size}</td>
+   <td>${compartidas}</td><td>${esc(titulares.length?titulares.join(", "):"sin declarar")}</td>
+   <td>${esc(usuarios.length?usuarios.join(", "):"sin declarar")}</td>
+   <td>${esc(lineas.length?lineas.map(l=>l.id+" · "+(l.compania||"sin compañía")).join("; "):"ninguna asociada")}</td>
+   <td>${esc(recuperaciones.length?[...new Set(recuperaciones)].join(", "):"ninguna declarada")}</td></tr>`;
+ }).join("");
+ const relaciones=cuentas.flatMap(a=>a.equipos.length?a.equipos.map(id=>({a:a,d:D.devs.find(x=>x.id===id)})):[{a:a,d:null}]);
+ const detalle=relaciones.map(({a,d})=>`<tr><td>${esc(a.id)}</td><td>${esc(a.p.plataforma||a.p.id)}</td>
+  <td>${esc(a.c.etiqueta||"sin etiqueta")}</td><td>${esc(rol(a.c.rol))}</td>
+  <td>${esc(d?d.id+" · "+(d.nombre||"sin nombre"):"sin equipo asociado")}</td>
+  <td>${esc(d?d.usuario||"sin declarar":"—")}</td>
+  <td>${esc(d?(usuariosCuentaEnEquipo(a.c,d.id).join(", ")||"sin declarar"):"—")}</td>
+  <td>${a.equipos.length>1?"sí ("+a.equipos.length+" equipos)":"no"}</td>
+  <td>${esc(rol(a.c.fuera))}</td></tr>`).join("");
+ destino.innerHTML=`<h4>Resumen por equipo</h4><div style="overflow-x:auto"><table>
+  <thead><tr><th>Equipo</th><th>Rol de quien lo usa</th><th>Cuentas con sesión</th><th>Plataformas</th>
+  <th>Cuentas presentes en varios equipos</th><th>Roles titulares de cuentas con sesión</th>
+  <th>Roles que usan cuentas en este equipo</th><th>Líneas asociadas</th>
+  <th>Plataformas con recuperación en esas líneas</th></tr></thead>
+  <tbody>${resumen||`<tr><td colspan="8">No hay equipos registrados.</td></tr>`}</tbody></table></div>
+  <h4 style="margin-top:18px">Relación cuenta–equipo</h4><div style="overflow-x:auto"><table>
+  <thead><tr><th>Id de cuenta</th><th>Plataforma</th><th>Etiqueta</th><th>Rol titular</th>
+  <th>Equipo con sesión</th><th>Rol de quien usa el equipo</th><th>Roles que usan esta cuenta en el equipo</th>
+  <th>¿Sesión en varios equipos?</th><th>¿Acceso desde fuera del hogar?</th></tr></thead>
+  <tbody>${detalle||`<tr><td colspan="9">No hay cuentas asociadas a plataformas marcadas como usadas.</td></tr>`}</tbody></table></div>
+  <p class="sub" style="margin:10px 0 0">«Cuentas con sesión» cuenta registros de cuenta por equipo; «plataformas» cuenta plataformas distintas. Titular de la cuenta, usuario del equipo y roles que usan esa cuenta en ese equipo son relaciones distintas. Registra roles, no nombres; déjalo sin declarar si no se sabe.</p>`;
+}
+
 /* ---------- exportación ---------- */
 function dl(name,txt,mime){const b=new Blob([txt],{type:mime||"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();}
-function exportJSON(){const o={instrumento:"Censo EGHD v2.7",exportado:new Date().toISOString(),contexto:D.ctx,dispositivos:D.devs,plataformas:D.plats,lineas:D.lines,preguntas_automaticas:autoQ().map(q=>({...q,motivo:(D.qauto[q.ref+"|"+q.campo]||{}).motivo||""})),preguntas_propias:D.qman,indices:indices()};
- dl((D.ctx.hogar_id||"censo")+"_EGHD_v21.json",JSON.stringify(o,null,2),"application/json");}
+function exportJSON(){const o={instrumento:"Censo EGHD v2.8",exportado:new Date().toISOString(),contexto:D.ctx,dispositivos:D.devs,plataformas:D.plats,lineas:D.lines,preguntas_automaticas:autoQ().map(q=>({...q,motivo:(D.qauto[q.ref+"|"+q.campo]||{}).motivo||""})),preguntas_propias:D.qman,indices:indices()};
+ dl((D.ctx.hogar_id||"censo")+"_EGHD_v28.json",JSON.stringify(o,null,2),"application/json");}
 function csv(rows){return "\uFEFF"+rows.map(r=>r.map(c=>`"${String(c==null?"":c).replace(/"/g,'""')}"`).join(",")).join("\n");}
 function exportCSV(){const h=D.ctx.hogar_id||"censo";
  const dk=["id","origen","nombre","familia","ubicacion","visto_en_router","funciona_sin_internet","propiedad","usuario","interfaz","inspeccionar","actualizaciones","anio","plataforma_req","sensores","notas"];
  dl(h+"_A_dispositivos.csv",csv([dk].concat(D.devs.map(d=>dk.map(k=>k==="sensores"?SENS.map(s=>s+":"+(d.sensores[s]||"")).join("; "):d[k])))),"text/csv");
  const pk=["id","plataforma","usa","accede_mediante","telefono_vinculado","linea_respaldo","metodo_respaldo","estado","dispositivos","num_cuentas","cuentas_detalle"];
  dl(h+"_B_plataformas.csv",csv([pk].concat(D.plats.map(p=>pk.map(k=>k==="num_cuentas"?p.cuentas.length:k==="cuentas_detalle"?p.cuentas.map(c=>`${c.etiqueta}/${c.rol}/fuera:${c.fuera}`).join(" | "):p[k])))),"text/csv");
- const lk=["id","compania","red","modalidad","titular","usuario","recuperacion","anclaje","antiguedad","notas"];
+ const lk=["id","compania","red","modalidad","titular","usuario","dispositivo","recuperacion","anclaje","antiguedad","notas"];
  dl(h+"_C_lineas.csv",csv([lk].concat(D.lines.map(l=>lk.map(k=>l[k])))),"text/csv");
  const q=autoQ();
- dl(h+"_D_preguntas.csv",csv([["tipo","se_refiere_a","campo","motivo"]].concat(q.map(x=>["automática",x.ref,x.campo,(D.qauto[x.ref+"|"+x.campo]||{}).motivo||""])).concat(D.qman.map(x=>["propia","","",x]))),"text/csv");}
+ dl(h+"_D_preguntas.csv",csv([["tipo","se_refiere_a","campo","motivo"]].concat(q.map(x=>["automática",x.ref,x.campo,(D.qauto[x.ref+"|"+x.campo]||{}).motivo||""])).concat(D.qman.map(x=>["propia","","",x]))),"text/csv");
+ const ar=["id_cuenta","id_plataforma","plataforma","etiqueta","rol_titular","acceso_fuera_hogar","id_equipo","equipo","rol_usuario_equipo","roles_que_usan_cuenta_en_equipo","equipos_con_sesion"];
+ const rows=cuentasPorEquipo().flatMap(a=>(a.equipos.length?a.equipos:[null]).map(id=>{
+  const d=id&&D.devs.find(x=>x.id===id);
+  return [a.id,a.p.id,a.p.plataforma,a.c.etiqueta,a.c.rol,a.c.fuera,d&&d.id,d&&d.nombre,d&&d.usuario,d?usuariosCuentaEnEquipo(a.c,d.id).join("; "):"",a.equipos.length];
+ }));
+ dl(h+"_E_relacion_cuentas_equipos.csv",csv([ar].concat(rows)),"text/csv");}
 function loadJSON(){$("#fin").click();}
 $("#fin").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const o=JSON.parse(r.result);D.ctx=o.contexto||{};D.devs=o.dispositivos||[];D.plats=o.plataformas||[];D.lines=o.lineas||[];D.qman=o.preguntas_propias||[];migraSensores();migraCuentas();if(!D.plats.some(p=>p.id==="P20"))addPlat("P20","Fabricantes de dispositivos (app de la c\u00e1mara, del foco, del televisor)");D.qauto={};(o.preguntas_automaticas||[]).forEach(q=>{if(q.motivo)D.qauto[q.ref+"|"+q.campo]={motivo:q.motivo}});save();render();alert("Censo cargado.")}catch(x){alert("No se pudo leer el archivo.")}};
@@ -496,7 +590,7 @@ function go(id){document.querySelectorAll("section").forEach(s=>s.classList.togg
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));window.scrollTo(0,0);}
 $("#nav").innerHTML=SECS.map(s=>`<button data-s="${s[0]}" class="${s[0]==="sA"?"on":""}" onclick="go('${s[0]}')">${s[1]}</button>`).join("");
 
-function render(){renderCtx();renderDevs();renderPlats();renderLines();renderQ();renderKPI();renderChecks();}
+function render(){renderCtx();renderDevs();renderPlats();renderLines();renderQ();renderKPI();renderChecks();renderRedCuentas();}
 (function init(){const raw=localStorage.getItem(KEY);
  if(raw){try{D=Object.assign(D,JSON.parse(raw))}catch(e){}}
  D.qauto=D.qauto||{};

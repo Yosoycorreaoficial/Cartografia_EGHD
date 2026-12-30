@@ -6,7 +6,7 @@
 
 Este repositorio reúne un instrumento para observar las fronteras digitales que se viven dentro de una vivienda. El proyecto parte de una pregunta geográfica sencilla: ¿qué objetos conectados habitan una casa, de qué cuentas dependen y por qué líneas telefónicas se recupera el acceso a esas cuentas?
 
-El acompañante principal es el [`Censo_EGHD_v2.7.html`](Censo_EGHD_v2.7.html), un archivo autónomo que puede abrirse en cualquier navegador moderno. No requiere instalar programas ni mantener una conexión a internet: registra el levantamiento en el equipo donde se abre y permite decidir cuándo exportarlo o compartirlo.
+El acompañante principal es el [`Censo_EGHD_v2.8.html`](Censo_EGHD_v2.8.html), un archivo autónomo que puede abrirse en cualquier navegador moderno. No requiere instalar programas ni mantener una conexión a internet: registra el levantamiento en el equipo donde se abre y permite decidir cuándo exportarlo o compartirlo.
 
 ## Qué propone el proyecto
 
@@ -19,9 +19,12 @@ El instrumento organiza la observación en relaciones concretas:
 - qué objetos conectados hay en el hogar;
 - dónde están y cómo llegaron a quien los usa;
 - qué cuentas necesitan para funcionar o configurarse;
+- qué roles son titulares de las cuentas, usan cada equipo y usan cada cuenta en cada equipo;
 - qué líneas telefónicas reciben los códigos de recuperación;
 - qué aparatos comparten sesiones;
 - qué queda sin conocer y por qué.
+
+La vista **Red doméstica de cuentas y equipos** resume cuentas con sesión por equipo, plataformas distintas, cuentas presentes en varios equipos y los roles asociados. En la ficha de cada equipo se puede registrar qué roles usan cada cuenta en ese equipo, sin confundirlos con el titular de la cuenta ni con quien usa el equipo. Es un inventario de sesiones y dependencias declaradas: no mide tráfico.
 
 El resultado no pretende estimar una población ni representar al país. Un hogar es un caso: el trabajo ofrece un procedimiento reproducible para comparar formas situadas de dependencia digital.
 
@@ -62,10 +65,10 @@ La herramienta calcula indicadores descriptivos para cada caso, como densidad de
 No requiere instalación ni conexión a internet.
 
 1. Descarga el repositorio o conserva una copia local.
-2. Abre [`Censo_EGHD_v2.7.html`](Censo_EGHD_v2.7.html) en un navegador moderno.
+2. Abre [`Censo_EGHD_v2.8.html`](Censo_EGHD_v2.8.html) en un navegador moderno.
 3. Recorre el hogar, preferentemente habitación por habitación.
 4. Utiliza «no sé» cuando el dato no pueda inspeccionarse o declararse con certeza.
-5. Desde la sección de resumen, exporta el JSON canónico o los cuatro CSV.
+5. Desde la sección de resumen, exporta el JSON canónico o los cinco CSV.
 
 La captura se guarda automáticamente en el `localStorage` del navegador. Para trasladarla a otro equipo, descarga el JSON y utiliza el botón **Cargar un JSON guardado**.
 
@@ -82,15 +85,15 @@ Antes del levantamiento conviene pedir consentimiento a las demás personas que 
 
 ## Archivos disponibles
 
-- [`Censo_EGHD_v2.7.html`](Censo_EGHD_v2.7.html): aplicación autónoma de captura y resumen.
+- [`Censo_EGHD_v2.8.html`](Censo_EGHD_v2.8.html): aplicación autónoma de captura y resumen.
 - [`Trazado_de_umbrales_preprint.docx`](Trazado_de_umbrales_preprint.docx): documento de trabajo y propuesta metodológica.
 - [`favicon.svg`](favicon.svg): icono de la aplicación.
 - [`LICENSE`](LICENSE): GNU Affero General Public License, versión 3.
 
 ## Datos exportados
 
-- **JSON**: contiene el contexto, dispositivos, plataformas, cuentas, líneas, preguntas y índices.
-- **Cuatro CSV**: dispositivos, plataformas, líneas y preguntas.
+- **JSON**: contiene el contexto, dispositivos, plataformas, cuentas, líneas, preguntas y sus relaciones.
+- **Cinco CSV**: dispositivos, plataformas, líneas, preguntas y una tabla normalizada de relaciones cuenta–equipo–roles.
 
 Los archivos JSON individuales no deben considerarse datos públicos: pueden contener información doméstica sensible incluso cuando no incluyen nombres o cuentas explícitas.
 
@@ -104,6 +107,8 @@ Las modificaciones centrales fueron:
 - separar los sensores de un dispositivo;
 - representar la relación muchos-a-muchos entre cuentas y aparatos;
 - permitir capturar la misma relación desde la cuenta y desde el dispositivo;
+- distinguir el rol titular de la cuenta, el rol de quien usa el equipo y los roles que usan la cuenta en ese equipo;
+- mostrar el conteo de cuentas y la red de relaciones por equipo, además de exportarla como tabla;
 - incorporar controles de saturación y revisión de coherencia;
 - mostrar los fallos del análisis sin ocultar la sección de resumen.
 
