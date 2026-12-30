@@ -1,0 +1,481 @@
+{
+  "instrumento": "Censo EGHD v2.1",
+  "exportado": "2026-12-30T10:42:35.394Z",
+  "contexto": {
+    "hogar_id": "Casa1",
+    "fecha": "2026-12-30",
+    "municipio": "Cuauhtémoc ",
+    "estado": "CDMX ",
+    "tipo_vivienda": "departamento",
+    "habitantes": "3",
+    "habitantes_roles": "3 adultos",
+    "internet_fijo": "sí",
+    "tipo_acceso": "internet fijo inalámbrico",
+    "proveedor": "Izzi",
+    "anos_vivienda": "13"
+  },
+  "dispositivos": [
+    {
+      "id": "D01",
+      "origen": "memoria",
+      "nombre": "Televisor",
+      "familia": "ELECTRO",
+      "ubicacion": "Sala",
+      "visto_en_router": "sí",
+      "funciona_sin_internet": "no",
+      "propiedad": "del hogar",
+      "usuario": "adulto 2",
+      "interfaz": "no sé",
+      "inspeccionar": "sí",
+      "sensores": [
+        "cámara",
+        "GPS o ubicación",
+        "sensor de presencia",
+        "micrófono",
+        "no sé"
+      ],
+      "actualizaciones": "ya no",
+      "anio": "2020",
+      "plataforma_req": "No",
+      "notas": ""
+    },
+    {
+      "id": "D02",
+      "origen": "memoria",
+      "nombre": "Pc",
+      "familia": "PC",
+      "ubicacion": "Cuarto ",
+      "visto_en_router": "sí",
+      "funciona_sin_internet": "no",
+      "propiedad": "del trabajo o la escuela",
+      "usuario": "adulto 2",
+      "interfaz": "no sé",
+      "inspeccionar": "no sé",
+      "sensores": [
+        "micrófono",
+        "cámara",
+        "GPS o ubicación"
+      ],
+      "actualizaciones": "sí",
+      "anio": "2026",
+      "plataforma_req": "Si",
+      "notas": ""
+    },
+    {
+      "id": "D03",
+      "origen": "memoria",
+      "nombre": "Mocil",
+      "familia": "MOVIL",
+      "ubicacion": "Sala",
+      "visto_en_router": "sí",
+      "funciona_sin_internet": "no",
+      "propiedad": "del hogar",
+      "usuario": "adulto 1",
+      "interfaz": "no sé",
+      "inspeccionar": "sí",
+      "sensores": [
+        "micrófono",
+        "cámara",
+        "sensor de presencia",
+        "GPS o ubicación"
+      ],
+      "actualizaciones": "sí",
+      "anio": "2026",
+      "plataforma_req": "Si",
+      "notas": ""
+    },
+    {
+      "id": "D04",
+      "origen": "memoria",
+      "nombre": "Movil",
+      "familia": "MOVIL",
+      "ubicacion": "Sala",
+      "visto_en_router": "sí",
+      "funciona_sin_internet": "no",
+      "propiedad": "del hogar",
+      "usuario": "adulto 1",
+      "interfaz": "no sé",
+      "inspeccionar": "sí",
+      "sensores": [
+        "micrófono",
+        "GPS o ubicación",
+        "cámara",
+        "sensor de presencia"
+      ],
+      "actualizaciones": "sí",
+      "anio": "2025",
+      "plataforma_req": "Si",
+      "notas": ""
+    }
+  ],
+  "plataformas": [
+    {
+      "id": "P01",
+      "plataforma": "Google (correo, Drive, Android)",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "",
+          "rol": "adulto 2",
+          "fuera": "no"
+        },
+        {
+          "etiqueta": "",
+          "rol": "adulto 1",
+          "fuera": "sí"
+        }
+      ],
+      "accede_mediante": "P01",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L01",
+      "metodo_respaldo": "ninguno",
+      "estado": "activa: uso diario",
+      "dispositivos": "2",
+      "notas": ""
+    },
+    {
+      "id": "P02",
+      "plataforma": "Microsoft (Windows, Outlook, 365)",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P03",
+      "plataforma": "Apple (iCloud, App Store)",
+      "usa": "sí",
+      "cuentas": [],
+      "accede_mediante": "no sé",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L01",
+      "metodo_respaldo": "aplicación de códigos",
+      "estado": "activa: uso diario",
+      "dispositivos": "2",
+      "notas": ""
+    },
+    {
+      "id": "P04",
+      "plataforma": "Meta (Facebook, Instagram)",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P05",
+      "plataforma": "Amazon (compras, Prime)",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P06",
+      "plataforma": "Netflix",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P07",
+      "plataforma": "Disney+ u otro servicio de video",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P08",
+      "plataforma": "Spotify u otro de música",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P09",
+      "plataforma": "TikTok",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P10",
+      "plataforma": "X",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P11",
+      "plataforma": "Mensajería (WhatsApp, Telegram, Signal)",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P12",
+      "plataforma": "Asistentes de IA (ChatGPT, Gemini, Claude)",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "",
+          "rol": "menor",
+          "fuera": "no"
+        },
+        {
+          "etiqueta": "",
+          "rol": "adulto 1",
+          "fuera": "sí"
+        },
+        {
+          "etiqueta": "",
+          "rol": "adulto 2",
+          "fuera": "sí"
+        }
+      ],
+      "accede_mediante": "P01",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L01",
+      "metodo_respaldo": "no sé",
+      "estado": "activa: uso diario",
+      "dispositivos": "2",
+      "notas": ""
+    },
+    {
+      "id": "P13",
+      "plataforma": "Banca en línea",
+      "usa": "sí",
+      "cuentas": [],
+      "accede_mediante": "P03",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L01",
+      "metodo_respaldo": "aplicación de códigos",
+      "estado": "activa: uso diario",
+      "dispositivos": "1",
+      "notas": ""
+    },
+    {
+      "id": "P14",
+      "plataforma": "Trámites de gobierno",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P15",
+      "plataforma": "Compras locales o entregas",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P16",
+      "plataforma": "Videojuegos en línea",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P17",
+      "plataforma": "Trabajo o escuela",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P18",
+      "plataforma": "Proveedor de internet (portal, app, soporte)",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P19",
+      "plataforma": "Compañía telefónica (portal, app, recargas)",
+      "usa": "",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    }
+  ],
+  "lineas": [
+    {
+      "id": "L01",
+      "compania": "Telcel ",
+      "red": "red propia",
+      "modalidad": "prepago",
+      "titular": "adulto 1",
+      "usuario": "adulto 1",
+      "recuperacion": "sí",
+      "anclaje": "sí",
+      "antiguedad": "6",
+      "notas": ""
+    }
+  ],
+  "preguntas_automaticas": [
+    {
+      "ref": "D01 Televisor",
+      "campo": "¿Tiene pantalla o controles propios?",
+      "motivo": "no lo he mirado todavía"
+    },
+    {
+      "ref": "D02 Pc",
+      "campo": "¿Tiene pantalla o controles propios?",
+      "motivo": "no entiendo qué significa"
+    },
+    {
+      "ref": "D02 Pc",
+      "campo": "¿Puedes ver su configuración?",
+      "motivo": "nadie en la casa lo sabe"
+    },
+    {
+      "ref": "D03 Mocil",
+      "campo": "¿Tiene pantalla o controles propios?",
+      "motivo": "nadie en la casa lo sabe"
+    },
+    {
+      "ref": "D04 Movil",
+      "campo": "¿Tiene pantalla o controles propios?",
+      "motivo": "el objeto no permite inspección"
+    },
+    {
+      "ref": "D01 Televisor",
+      "campo": "Sensores que tiene",
+      "motivo": "el objeto no permite inspección"
+    },
+    {
+      "ref": "P03 Apple (iCloud, App Store)",
+      "campo": "accede_mediante",
+      "motivo": "no lo he mirado todavía"
+    },
+    {
+      "ref": "P12 Asistentes de IA (ChatGPT, Gemini, Claude)",
+      "campo": "metodo_respaldo",
+      "motivo": "no lo he mirado todavía"
+    }
+  ],
+  "preguntas_propias": [],
+  "indices": [
+    {
+      "k": "Densidad de conexión",
+      "v": "1.33",
+      "d": "4 dispositivos / 3 habitantes"
+    },
+    {
+      "k": "Opacidad",
+      "v": "0 %",
+      "d": "0 de 4 no inspeccionables"
+    },
+    {
+      "k": "Porosidad",
+      "v": "60 %",
+      "d": "3 de 5 cuentas compartidas fuera"
+    },
+    {
+      "k": "Concentración",
+      "v": "50 %",
+      "d": "2 de 4 plataformas dependen de P01"
+    },
+    {
+      "k": "Permeabilidad institucional",
+      "v": "25 %",
+      "d": "equipos de terceros dentro de la casa"
+    },
+    {
+      "k": "Precariedad de identidad",
+      "v": "100 %",
+      "d": "1 línea recupera cuentas"
+    },
+    {
+      "k": "Proporción de «no sé»",
+      "v": "8 %",
+      "d": "8 de 95 celdas · calidad del censo"
+    }
+  ]
+}

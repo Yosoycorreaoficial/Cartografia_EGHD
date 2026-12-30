@@ -1,0 +1,644 @@
+{
+  "instrumento": "Censo EGHD v2.5",
+  "exportado": "2026-12-30T15:02:18.129Z",
+  "contexto": {
+    "hogar_id": "Casa5",
+    "quien_levanta": "habitante adulto de la casa",
+    "consentimiento": "sí",
+    "fecha": "2026-12-30",
+    "municipio": "Ciénega de flores ",
+    "estado": "Nuevo León ",
+    "tipo_vivienda": "casa",
+    "habitantes": "3",
+    "habitantes_roles": "3 adultos ",
+    "internet_fijo": "sí",
+    "tipo_acceso": "internet fijo inalámbrico",
+    "proveedor": "Izzi",
+    "anos_vivienda": "2"
+  },
+  "dispositivos": [
+    {
+      "id": "D01",
+      "origen": "memoria",
+      "nombre": "Módem",
+      "familia": "INFRA",
+      "ubicacion": "Habitación ",
+      "visto_en_router": "sí",
+      "funciona_sin_internet": "no",
+      "propiedad": "rentado o del proveedor",
+      "usuario": "compartido",
+      "interfaz": "solo desde una aplicación",
+      "inspeccionar": "no sé",
+      "sensores": {
+        "micrófono": "no",
+        "cámara": "no",
+        "GPS o ubicación": "no",
+        "sensor de presencia": "no"
+      },
+      "actualizaciones": "no sé",
+      "anio": "2024",
+      "cuenta_sistema": "ninguna",
+      "notas": "",
+      "como_llego": "lo dio el proveedor",
+      "usuario_anterior": "no sé",
+      "se_borro": "no sé",
+      "cuenta_arrastrada": "no sé",
+      "destino": "no sé"
+    },
+    {
+      "id": "D02",
+      "origen": "memoria",
+      "nombre": "Movil",
+      "familia": "MOVIL",
+      "ubicacion": "Se mueve ",
+      "visto_en_router": "sí",
+      "funciona_sin_internet": "no",
+      "propiedad": "del hogar",
+      "usuario": "adulto 1",
+      "interfaz": "sí, tiene sus propios controles",
+      "inspeccionar": "sí",
+      "sensores": {
+        "micrófono": "sí",
+        "cámara": "sí",
+        "GPS o ubicación": "sí",
+        "sensor de presencia": "sí"
+      },
+      "actualizaciones": "sí",
+      "anio": "2024",
+      "cuenta_sistema": "P01",
+      "notas": "",
+      "como_llego": "comprado nuevo para quien lo usa",
+      "destino": "se dará o venderá fuera del hogar"
+    },
+    {
+      "id": "D03",
+      "origen": "memoria",
+      "nombre": "Iphone ",
+      "familia": "MOVIL",
+      "ubicacion": "Se mueve ",
+      "visto_en_router": "sí",
+      "funciona_sin_internet": "no",
+      "propiedad": "del hogar",
+      "usuario": "adulto 2",
+      "interfaz": "sí, tiene sus propios controles",
+      "inspeccionar": "sí",
+      "sensores": {
+        "micrófono": "sí",
+        "cámara": "sí",
+        "GPS o ubicación": "sí",
+        "sensor de presencia": "sí"
+      },
+      "actualizaciones": "sí",
+      "anio": "2025",
+      "cuenta_sistema": "P03",
+      "notas": "",
+      "como_llego": "comprado nuevo para quien lo usa",
+      "destino": "seguirá aquí"
+    },
+    {
+      "id": "D04",
+      "origen": "memoria",
+      "nombre": "Iphone ",
+      "familia": "MOVIL",
+      "ubicacion": "Se mueve ",
+      "visto_en_router": "sí",
+      "funciona_sin_internet": "no",
+      "propiedad": "del hogar",
+      "usuario": "adulto 2",
+      "interfaz": "sí, tiene sus propios controles",
+      "inspeccionar": "sí",
+      "sensores": {
+        "micrófono": "sí",
+        "cámara": "sí",
+        "GPS o ubicación": "sí",
+        "sensor de presencia": "sí"
+      },
+      "actualizaciones": "sí",
+      "anio": "2025",
+      "cuenta_sistema": "P03",
+      "notas": "",
+      "como_llego": "comprado nuevo para quien lo usa",
+      "destino": "no sé"
+    }
+  ],
+  "plataformas": [
+    {
+      "id": "P01",
+      "plataforma": "Google (correo, Drive, Android)",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "Personal ",
+          "rol": "adulto 1",
+          "fuera": "no",
+          "disp": "D04; D03; D02; D01"
+        },
+        {
+          "etiqueta": "Personal ",
+          "rol": "adulto 1",
+          "fuera": "no",
+          "disp": "D02; D03; D01"
+        },
+        {
+          "etiqueta": "Personal ",
+          "rol": "adulto 1",
+          "fuera": "no",
+          "disp": "D02; D01"
+        }
+      ],
+      "accede_mediante": "ninguna: entro directo",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L01",
+      "metodo_respaldo": "correo alterno",
+      "estado": "activa: uso diario",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P02",
+      "plataforma": "Microsoft (Windows, Outlook, 365)",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P03",
+      "plataforma": "Apple (iCloud, App Store)",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "Personal ",
+          "rol": "adulto 1",
+          "fuera": "no",
+          "disp": "D03; D04; D02; D01"
+        },
+        {
+          "etiqueta": "Personal ",
+          "rol": "adulto 2",
+          "fuera": "",
+          "disp": "D03; D02; D01"
+        }
+      ],
+      "accede_mediante": "P01",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L02",
+      "metodo_respaldo": "correo alterno",
+      "estado": "activa: uso diario",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P04",
+      "plataforma": "Meta (Facebook, Instagram)",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "",
+          "rol": "adulto 1",
+          "fuera": "no",
+          "disp": "D02; D03; D01"
+        }
+      ],
+      "accede_mediante": "P03",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L02",
+      "metodo_respaldo": "correo alterno",
+      "estado": "activa: uso diario",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P05",
+      "plataforma": "Amazon (compras, Prime)",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P06",
+      "plataforma": "Netflix",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P07",
+      "plataforma": "Disney+ u otro servicio de video",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P08",
+      "plataforma": "Spotify u otro de música",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "",
+          "rol": "",
+          "fuera": "",
+          "disp": "D02; D04; D03; D01"
+        }
+      ],
+      "accede_mediante": "P01",
+      "telefono_vinculado": "no",
+      "linea_respaldo": "ninguna",
+      "metodo_respaldo": "correo alterno",
+      "estado": "activa: uso diario",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P09",
+      "plataforma": "TikTok",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "",
+          "rol": "adulto 1",
+          "fuera": "no",
+          "disp": "D02; D03; D04; D01"
+        }
+      ],
+      "accede_mediante": "P03",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L02",
+      "metodo_respaldo": "correo alterno",
+      "estado": "activa: uso diario",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P10",
+      "plataforma": "X",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P11",
+      "plataforma": "Mensajería (WhatsApp, Telegram, Signal)",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "",
+          "rol": "adulto 1",
+          "fuera": "no",
+          "disp": "D02; D03; D04; D01"
+        }
+      ],
+      "accede_mediante": "ninguna: entro directo",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L01",
+      "metodo_respaldo": "correo alterno",
+      "estado": "activa: uso diario",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P12",
+      "plataforma": "Asistentes de IA (ChatGPT, Gemini, Claude)",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "",
+          "rol": "adulto 1",
+          "fuera": "no",
+          "disp": "D02; D03; D04; D01"
+        }
+      ],
+      "accede_mediante": "P01",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L02",
+      "metodo_respaldo": "aplicación de códigos",
+      "estado": "activa: uso diario",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P13",
+      "plataforma": "Banca en línea",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P14",
+      "plataforma": "Trámites de gobierno",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P15",
+      "plataforma": "Compras locales o entregas",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P16",
+      "plataforma": "Videojuegos en línea",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P17",
+      "plataforma": "Trabajo o escuela",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P18",
+      "plataforma": "Proveedor de internet: ¿tienes cuenta en su portal o app?",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P19",
+      "plataforma": "Compañía telefónica: ¿tienes cuenta en su portal o app?",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P20",
+      "plataforma": "Fabricantes de dispositivos (app de la cámara, del foco, del televisor)",
+      "usa": "no",
+      "cuentas": [],
+      "accede_mediante": "",
+      "telefono_vinculado": "",
+      "linea_respaldo": "",
+      "metodo_respaldo": "",
+      "estado": "",
+      "dispositivos": "",
+      "notas": ""
+    },
+    {
+      "id": "P21",
+      "plataforma": "Google ",
+      "usa": "sí",
+      "cuentas": [
+        {
+          "etiqueta": "",
+          "rol": "adulto 2",
+          "fuera": "no",
+          "disp": "D03; D04; D01"
+        }
+      ],
+      "accede_mediante": "P01",
+      "telefono_vinculado": "sí",
+      "linea_respaldo": "L02",
+      "metodo_respaldo": "correo alterno",
+      "estado": "activa: uso diario",
+      "dispositivos": "",
+      "notas": ""
+    }
+  ],
+  "lineas": [
+    {
+      "id": "L01",
+      "compania": "Telcel ",
+      "red": "red propia",
+      "modalidad": "prepago",
+      "titular": "adulto 1",
+      "usuario": "adulto 1",
+      "recuperacion": "sí",
+      "anclaje": "no",
+      "antiguedad": "2",
+      "notas": "",
+      "origen_linea": "no: se contrató nuevo"
+    },
+    {
+      "id": "L02",
+      "compania": "Telcel ",
+      "red": "red propia",
+      "modalidad": "prepago",
+      "titular": "adulto 2",
+      "usuario": "adulto 2",
+      "recuperacion": "sí",
+      "anclaje": "no",
+      "antiguedad": "",
+      "notas": "",
+      "origen_linea": "no: se contrató nuevo"
+    },
+    {
+      "id": "L03",
+      "compania": "Telcel ",
+      "red": "red propia",
+      "modalidad": "prepago",
+      "titular": "adulto 1",
+      "usuario": "adulto 2",
+      "recuperacion": "no",
+      "anclaje": "no",
+      "antiguedad": "",
+      "notas": "",
+      "origen_linea": "no: se contrató nuevo"
+    }
+  ],
+  "preguntas_automaticas": [
+    {
+      "ref": "D01 Módem",
+      "campo": "¿Puedes ver su configuración?",
+      "motivo": "el objeto no permite inspección"
+    },
+    {
+      "ref": "D01 Módem",
+      "campo": "¿Recibe actualizaciones?",
+      "motivo": "el objeto no permite inspección"
+    },
+    {
+      "ref": "D01 Módem",
+      "campo": "Quién lo usaba antes",
+      "motivo": "el objeto no permite inspección"
+    },
+    {
+      "ref": "D01 Módem",
+      "campo": "¿Se borró al cambiar de manos?",
+      "motivo": "el objeto no permite inspección"
+    },
+    {
+      "ref": "D01 Módem",
+      "campo": "¿Qué cuenta quedó del dueño anterior?",
+      "motivo": "el objeto no permite inspección"
+    },
+    {
+      "ref": "D01 Módem",
+      "campo": "¿Qué pasará con él cuando se reemplace?",
+      "motivo": "el objeto no permite inspección"
+    },
+    {
+      "ref": "D04 Iphone ",
+      "campo": "¿Qué pasará con él cuando se reemplace?",
+      "motivo": "el objeto no permite inspección"
+    }
+  ],
+  "preguntas_propias": [],
+  "indices": [
+    {
+      "k": "Densidad de conexión",
+      "v": "1.33",
+      "d": "4 dispositivos / 3 habitantes"
+    },
+    {
+      "k": "Opacidad declarada",
+      "v": "0 %",
+      "d": "0 de 4 no inspeccionables"
+    },
+    {
+      "k": "Opacidad no sabida",
+      "v": "25 %",
+      "d": "1 de 4 sin saber si se pueden inspeccionar"
+    },
+    {
+      "k": "Porosidad",
+      "v": "0 %",
+      "d": "0 de 11 cuentas compartidas fuera"
+    },
+    {
+      "k": "Concentración",
+      "v": "50 %",
+      "d": "4 de 8 plataformas dependen de P01"
+    },
+    {
+      "k": "Permeabilidad institucional",
+      "v": "25 %",
+      "d": "equipos de terceros dentro de la casa"
+    },
+    {
+      "k": "Precariedad de identidad",
+      "v": "100 %",
+      "d": "2 líneas recuperan cuentas"
+    },
+    {
+      "k": "Titularidad externa",
+      "v": "0 %",
+      "d": "líneas a nombre de alguien de fuera del hogar"
+    },
+    {
+      "k": "Concentración de titularidad",
+      "v": "67 %",
+      "d": "líneas a nombre de adulto 1"
+    },
+    {
+      "k": "Disociación contractual",
+      "v": "33 %",
+      "d": "líneas donde quien firma no es quien usa"
+    },
+    {
+      "k": "Alcance medio de cuenta",
+      "v": "3.5",
+      "d": "aparatos por cuenta con sesión iniciada"
+    },
+    {
+      "k": "Aparatos multiplataforma",
+      "v": "100 %",
+      "d": "aparatos con sesiones de 3 o más plataformas distintas"
+    },
+    {
+      "k": "Aparatos sin sesión declarada",
+      "v": "0 %",
+      "d": "ninguna cuenta los reclama: revísalos"
+    },
+    {
+      "k": "Mediación por aplicación",
+      "v": "25 %",
+      "d": "dispositivos que solo se operan desde una app"
+    },
+    {
+      "k": "Herencia doméstica",
+      "v": "0 %",
+      "d": "0 heredado(s), 0 comprado(s) usado(s)"
+    },
+    {
+      "k": "Arrastre de cuentas",
+      "v": "0 %",
+      "d": "aparatos de segunda mano que conservan algo del dueño anterior"
+    },
+    {
+      "k": "Profundidad de cadena",
+      "v": "2 salto(s)",
+      "d": "P01 → P03 → P04"
+    },
+    {
+      "k": "Proporción de «no sé»",
+      "v": "4 %",
+      "d": "7 de 171 celdas · calidad del censo"
+    }
+  ]
+}
