@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Censo doméstico del EGHD · v2.7</title>
+<style>
+:root{--az:#4C78A8;--vd:#2E7D32;--mo:#7E57C2;--rj:#C44E52;--gr:#6b7280;--bg:#f7f7f8;--bd:#e3e3e8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#1f2330;font-size:15px;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:14px 18px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:17px;font-weight:650}
+header p{margin:3px 0 0;font-size:12.5px;color:var(--gr)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+nav button{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:#444}
+nav button.on{background:#1f2330;color:#fff;border-color:#1f2330}
+main{max-width:980px;margin:0 auto;padding:18px}
+section{display:none}
+section.on{display:block}
+h2{font-size:18px;margin:4px 0 2px}
+.sub{color:var(--gr);font-size:13.5px;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
+label{display:block;font-size:12.5px;color:#444;margin-bottom:3px;font-weight:550}
+.hint{font-weight:400;color:var(--gr);display:block;font-size:11.5px;margin-top:1px}
+input,select,textarea{width:100%;padding:7px 8px;border:1px solid var(--bd);border-radius:7px;font-size:13.5px;font-family:inherit;background:#fff}
+textarea{min-height:60px;resize:vertical}
+select.ns{border-color:#d8a200;background:#fffbea}
+button.act{background:var(--az);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13.5px;cursor:pointer}
+button.act.sec{background:#fff;color:#333;border:1px solid var(--bd)}
+button.del{background:none;border:none;color:var(--rj);cursor:pointer;font-size:12.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.chip{border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;background:#fff;user-select:none}
+.chip.on{background:var(--mo);color:#fff;border-color:var(--mo)}
+.note{background:#fff8e6;border:1px solid #f0d99a;border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.note b{color:#8a6100}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#fafafc;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:11px}
+.kpi b{display:block;font-size:21px;font-weight:650}
+.kpi span{font-size:11.5px;color:var(--gr)}
+.st{font-size:11px;border-radius:4px;padding:1px 6px;background:#eef1f6;color:#555}
+footer{color:var(--gr);font-size:12px;text-align:center;padding:24px}
+@media(max-width:600px){main{padding:12px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Censo doméstico del EGHD · versión 2.7</h1>
+  <p>Instrumento de captura. Todo queda en este navegador: nada se envía a ningún servidor. <span id="saved"></span></p>
+  <nav id="nav"></nav>
+</header>
+<main>
+
+<section id="sA" class="on">
+  <h2>Antes de empezar</h2>
+  <p class="sub">Lee esto completo. Toma dos minutos y decide si quieres participar.</p>
+  <div class="card">
+   <h3>Qué es</h3>
+   <p class="sub" style="margin:0 0 10px">Un censo de los aparatos conectados de <b>un</b> hogar y de las cuentas y líneas de las que dependen. Sirve para dibujar las fronteras digitales de una casa concreta. No es una encuesta de opinión ni una muestra representativa: cada hogar es un caso.</p>
+   <h3>Qué <u>no</u> pide, nunca</h3>
+   <p class="sub" style="margin:0 0 10px">Nombres propios · contraseñas · direcciones · números de teléfono · nombres de red o contraseñas de wifi · correos · números de cuenta · fotos de pantallas. Los habitantes se anotan como «adulto 1», «menor». Si un campo te pide algo que no quieres escribir, déjalo vacío o marca «no sé».</p>
+   <h3>Dónde quedan tus datos</h3>
+   <p class="sub" style="margin:0 0 10px">En tu navegador, en tu equipo. <b>Este archivo no envía nada a ningún servidor</b>: no tiene a dónde enviarlo. Al final tú decides si exportas el JSON y si se lo compartes a quien te invitó. Puedes borrar todo desde la última sección.</p>
+   <h3>Cuánto toma</h3>
+   <p class="sub" style="margin:0 0 10px">Entre 60 y 90 minutos, recorriendo la casa. Se puede dejar a medias: lo capturado se conserva en este navegador.</p>
+   <h3>Qué se publicaría</h3>
+   <p class="sub" style="margin:0 0 10px">Resultados agregados y descripciones de casos con identificador (H01, H02…), sin municipio exacto si así lo prefieres. Nada que permita ubicar la vivienda. Puedes pedir que tu caso se retire mientras el trabajo no esté publicado.</p>
+   <h3>Menores de edad</h3>
+   <p class="sub" style="margin:0">Se registran sus aparatos y cuentas, no ellos. Quien levanta el censo debe ser una persona adulta de la casa, y conviene decírselo a los menores: el ejercicio funciona mejor en voz alta.</p>
+  </div>
+  <div class="note"><b>Por qué «no sé» es una buena respuesta:</b> lo que no sabes de tu propia casa es justamente lo que este trabajo busca. No adivines.</div>
+</section>
+
+<section id="s0">
+  <h2>0 · Contexto</h2>
+  <p class="sub">Un censo describe un hogar en una fecha. No es una muestra de nada.</p>
+  <div class="card"><div class="grid" id="ctx"></div></div>
+  <div class="note"><b>Antes de empezar:</b> pide consentimiento a los demás habitantes. No escribas nombres propios, contraseñas, direcciones ni identificadores de red: usa roles («adulto 1», «menor»).</div>
+</section>
+
+<section id="se">
+  <h2>1 · El punto de entrada</h2>
+  <p class="sub">Antes que cualquier otro aparato: el equipo por donde entra internet a la casa.</p>
+  <div class="note"><b>Empieza aquí y no por los teléfonos.</b> El módem o enrutador casi siempre se olvida, porque nadie lo «usa», y sin embargo es el único objeto por el que pasa todo lo demás. Suele no ser del hogar: lo presta el proveedor. Si hay más de uno —equipo del proveedor y enrutador propio, o un extensor— regístralos todos aquí.</div>
+  <div id="devs_entrada"></div>
+  <button class="act" onclick="addDev('entrada')">+ Añadir equipo de entrada</button>
+  <div id="aviso_infra"></div>
+</section>
+
+<section id="s1">
+  <h2>2 · Dispositivos, de memoria</h2>
+  <p class="sub">Recorre la vivienda habitación por habitación. <b>No abras todavía el enrutador.</b></p>
+  <div class="note"><b>Regla de familia, en este orden:</b> PC → MOVIL → INFRA → ELECTRO → IOT → INTEL → OTRO. Primera que aplique. Un televisor conectado es ELECTRO, no INTEL: lo que interesa es cuánta conectividad entró por objetos que ya existían antes.</div>
+  <div class="note"><b>El equipo de entrada ya está capturado</b> en la sección anterior. Aquí van los demás: teléfonos, computadoras, televisores, electrodomésticos conectados, cámaras, focos, impresora de red, NAS.</div>
+  <div id="devs"></div>
+  <button class="act" onclick="addDev('memoria')">+ Añadir dispositivo</button>
+</section>
+
+<section id="s2">
+  <h2>3 · Contraste con el enrutador</h2>
+  <p class="sub">Ahora sí: abre la lista de dispositivos conectados de tu módem o enrutador.</p>
+  <div class="note"><b>Este paso no corrige al anterior, lo contrasta.</b> La diferencia entre lo que recordabas y lo que aparece es un resultado del censo, no un error. No borres nada.</div>
+  <div class="card">
+    <h3>Dispositivos registrados de memoria</h3>
+    <p class="sub" style="margin:0 0 8px">Marca para cada uno si aparece en la lista del enrutador.</p>
+    <table><thead><tr><th>Id</th><th>Nombre</th><th>¿Aparece en el enrutador?</th></tr></thead><tbody id="rtab"></tbody></table>
+  </div>
+  <div class="card">
+    <h3>Clientes que aparecen y no reconoces</h3>
+    <p class="sub" style="margin:0 0 8px">Uno por cada entrada del enrutador que no corresponda a ningún objeto de la lista anterior. Registra lo que el enrutador muestre (fabricante, tipo), nunca la dirección MAC ni la IP.</p>
+    <div id="devs_router"></div>
+    <button class="act" onclick="addDev('router')">+ Añadir cliente desconocido</button>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>5 · Plataformas y cuentas</h2>
+  <p class="sub">Empieza por el correo principal y sigue las vinculaciones. Marca «no se usa» sin culpa.</p>
+  <div class="note"><b>Novedad de la 2.1:</b> para cada plataforma se registra <b>qué línea telefónica la respalda</b>. En la versión anterior eso se infería, y la inferencia era la parte más frágil del análisis.</div>
+  <div id="plats"></div>
+  <button class="act" onclick="addPlat('')">+ Añadir plataforma</button>
+</section>
+
+<section id="s4">
+  <h2>4 · Líneas telefónicas</h2>
+  <p class="sub" style="margin-top:-6px">Van antes que las plataformas: lo que recupera una cuenta es una línea, y conviene tenerlas identificadas al llegar allá.</p>
+  <p class="sub">Una fila por línea activa, incluidas las que casi no se usan.</p>
+  <div id="lines"></div>
+  <button class="act" onclick="addLine()">+ Añadir línea</button>
+</section>
+
+<section id="s5">
+  <h2>6 · Preguntas abiertas</h2>
+  <p class="sub">Se generan solas a partir de cada «no sé». Son la parte más productiva del censo.</p>
+  <div class="note"><b>Por qué importan:</b> lo que no sabes de tu propio hogar delimita su zona de indeterminación. Anota <i>por qué</i> no lo sabes: el motivo distingue lo que no se puede inspeccionar de lo que no se ha mirado.</div>
+  <div id="qauto"></div>
+  <div class="card"><h3>Preguntas propias</h3><div id="qman"></div>
+  <button class="act sec" onclick="addQ()">+ Añadir pregunta</button></div>
+</section>
+
+<section id="s6">
+  <h2>7 · Resumen y exportación</h2>
+  <p class="sub">Los índices se reportan siempre juntos y con su denominador.</p>
+  <div id="checks"></div>
+  <div class="kpi" id="kpi"></div>
+  <div class="card"><h3>Perfil de frontera</h3><div id="perfil"></div></div>
+  <div class="card">
+    <h3>Exportar</h3>
+    <p class="sub" style="margin:0 0 10px">El JSON es el archivo canónico: contiene todo, incluidas las preguntas abiertas. Los CSV son para abrirlos en Excel.</p>
+    <button class="act" onclick="exportJSON()">Descargar JSON</button>
+    <button class="act sec" onclick="exportCSV()">Descargar CSV (4 archivos)</button>
+    <button class="act sec" onclick="loadJSON()">Cargar un JSON guardado</button>
+    <input type="file" id="fin" accept=".json" style="display:none">
+  </div>
+  <div class="card"><h3>Borrar y empezar de nuevo</h3>
+  <button class="act sec" onclick="if(confirm('¿Borrar todo lo capturado en este navegador?')){localStorage.removeItem(KEY);location.reload()}">Borrar todo</button></div>
+</section>
+
+<footer>Instrumento del proyecto «Cartografía situada del EGHD» · v2.7 · diciembre de 2026</footer>
+</main>
+
+<script>
+const KEY="eghd_censo_v27";
+const NS="no sé";
+const FAM=["PC","MOVIL","INFRA","ELECTRO","IOT","INTEL","OTRO"];
+const FAMD={PC:"computadora de escritorio o portátil",MOVIL:"teléfono, tableta, reloj",INFRA:"módem, enrutador, extensor, NAS, impresora de red",ELECTRO:"electrodoméstico u objeto que ya existía sin conexión: televisor, refrigerador, lavadora",IOT:"objeto que nació conectado: cámara, foco, sensor, purificador",INTEL:"asistente de voz o pantalla inteligente",OTRO:"no encaja o no se sabe qué es"};
+const SENS=["micrófono","cámara","GPS o ubicación","sensor de presencia"];
+const SENSH={"micrófono":"¿puede oír? incluí el control remoto","cámara":"¿puede ver?","GPS o ubicación":"¿sabe dónde está?","sensor de presencia":"¿detecta movimiento o que hay alguien?"};
+const PLAT=[["P01","Google (correo, Drive, Android)"],["P02","Microsoft (Windows, Outlook, 365)"],["P03","Apple (iCloud, App Store)"],["P04","Meta (Facebook, Instagram)"],["P05","Amazon (compras, Prime)"],["P06","Netflix"],["P07","Disney+ u otro servicio de video"],["P08","Spotify u otro de música"],["P09","TikTok"],["P10","X"],["P11","Mensajería (WhatsApp, Telegram, Signal)"],["P12","Asistentes de IA (ChatGPT, Gemini, Claude)"],["P13","Banca en línea"],["P14","Trámites de gobierno"],["P15","Compras locales o entregas"],["P16","Videojuegos en línea"],["P17","Trabajo o escuela"],["P18","Proveedor de internet: ¿tienes cuenta en su portal o app?"],["P19","Compañía telefónica: ¿tienes cuenta en su portal o app?"],
+["P20","Fabricantes de dispositivos (app de la cámara, del foco, del televisor)"]];
+
+let D={ctx:{},devs:[],plats:[],lines:[],qman:[]};
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(D));$("#saved").textContent="· guardado "+new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});}
+function set(path,v){const p=path.split(".");let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=v;save();render();}
+function sel(val,opts,onch,extra){const ns=val===NS?" ns":"";return `<select class="s${ns}" ${extra||""} onchange="${onch}">`+opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${v===val?"selected":""}>${esc(t)}</option>`}).join("")+"</select>";}
+
+/* ---------- contexto ---------- */
+const CTXF=[["hogar_id","Identificador del hogar","sin nombres: H01, H02…","text"],
+["quien_levanta","Quién levanta el censo","rol, no nombre","select",["habitante adulto de la casa","investigador acompañando a la casa","otro"]],
+["consentimiento","¿Los demás habitantes están de acuerdo?","si no, no sigas","select",["sí","soy la única persona que vive aquí","todavía no"]],
+["fecha","Fecha del censo","","date"],
+["municipio","Municipio","","text"],["estado","Estado","","text"],
+["tipo_vivienda","Tipo de vivienda","","select",["casa","departamento","cuarto rentado","vivienda compartida","otro"]],
+["habitantes","Número de habitantes","personas que duermen aquí","number"],
+["habitantes_roles","Roles de los habitantes","ej.: adulto 1, adulto 2, menor 13 años","text"],
+["internet_fijo","¿Hay internet fijo?","","select",["sí","no","intermitente",NS]],
+["tipo_acceso","Tipo de acceso","","select",["fibra","cable coaxial","DSL","internet fijo inalámbrico","solo datos móviles","wifi compartido de otra vivienda","otro",NS]],
+["proveedor","Proveedor","empresa, no el plan","text"],
+["anos_vivienda","Años viviendo aquí","","number"],
+["notas_ctx","Notas","","textarea"]];
+function renderCtx(){$("#ctx").innerHTML=CTXF.map(f=>{const[k,lab,h,t,o]=f;const v=D.ctx[k]||"";
+ const inp=t==="select"?sel(v,[""].concat(o),`set('ctx.${k}',this.value)`):t==="textarea"?`<textarea oninput="D.ctx.${k}=this.value;save()">${esc(v)}</textarea>`:`<input type="${t}" value="${esc(v)}" oninput="D.ctx.${k}=this.value;save()">`;
+ return `<div><label>${lab}${h?`<span class="hint">${h}</span>`:""}</label>${inp}</div>`}).join("");}
+
+/* ---------- dispositivos ---------- */
+function addDev(origen){const n=D.devs.length+1;D.devs.push({id:"D"+String(n).padStart(2,"0"),origen:origen,nombre:origen==="entrada"?"Equipo del proveedor":"",familia:origen==="entrada"?"INFRA":"",ubicacion:"",visto_en_router:origen==="router"?"solo en el enrutador":"",funciona_sin_internet:"",propiedad:"",usuario:"",interfaz:"",inspeccionar:"",sensores:{},actualizaciones:"",anio:"",cuenta_sistema:"",notas:""});save();render();}
+const SEG=d=>{const c=d.como_llego||"";return !!c&&c!=="comprado nuevo para quien lo usa"};
+const ESINFRA=d=>d.familia==="INFRA";
+const NOINFRA=d=>d.familia&&d.familia!=="INFRA";
+function migraCuentas(){
+ D.devs.forEach(d=>{if(d.plataforma_req&&!d.cuenta_sistema){d.cuenta_sistema=d.plataforma_req;delete d.plataforma_req}});
+ D.plats.forEach(p=>{p.cuentas=p.cuentas||[];p.cuentas.forEach(c=>{if(typeof c.disp!=="string")c.disp=""});
+  if(p.dispositivos&&p.cuentas.length&&p.cuentas.every(c=>!c.disp)){p.cuentas[0].disp=p.dispositivos;p.dispositivos=""}});}
+function migraSensores(){D.devs.forEach(d=>{if(Array.isArray(d.sensores)){const a=d.sensores,o={};
+ SENS.forEach(s=>{o[s]=a.includes(NS)?NS:a.includes("ninguno")?"no":a.includes(s)?"s\u00ed":""});d.sensores=o}
+ else if(!d.sensores||typeof d.sensores!=="object")d.sensores={}})}
+const DEVF=[
+["nombre","Qué es","descripción común, sin marca si prefieres","text"],
+["familia","Familia","primera regla que aplique","famsel"],
+["ubicacion","Dónde está","habitación o «se mueve»","text"],
+["servicio","Servicio de internet que trae","el del paquete contratado: Izzi, Totalplay, Telmex…","text",null,ESINFRA],
+["bandas","¿Cuántas redes wifi publica?","los paquetes suelen traer dos: 2.4 GHz y 5 GHz","select",["una sola red","dos redes: 2.4 GHz y 5 GHz","más de dos: incluye red de invitados","no publica wifi: solo por cable",NS],ESINFRA],
+["red_invitados","¿La red de invitados está encendida?","","select",["sí","no","el equipo no tiene",NS],ESINFRA],
+["clave_default","¿Sigue con la contraseña que traía de fábrica?","no la escribas: solo sí o no","select",["sí, la de la etiqueta","no, se cambió",NS],ESINFRA],
+["banda","¿Por cuál red se conecta?","si el módem publica dos","select",["2.4 GHz","5 GHz","las dos, según el momento","por cable","por datos móviles, no por el wifi de la casa",NS],NOINFRA],
+["funciona_sin_internet","¿Funciona sin internet?","si se corta la conexión, ¿sigue sirviendo?","select",["sí","parcialmente","no",NS]],
+["propiedad","De quién es","","select",["del hogar","del trabajo o la escuela","rentado o del proveedor","prestado","no se sabe"]],
+["usuario","Quién lo usa","rol, o «nadie» si opera solo","select",["adulto 1","adulto 2","menor","compartido","nadie: opera solo",NS]],
+["interfaz","¿Puedes cambiarle ajustes sin usar el celular?","botones, menú en pantalla, control remoto","select",["sí, tiene sus propios controles","solo desde una aplicación","no tiene ajustes que yo pueda cambiar",NS]],
+["inspeccionar","¿Puedes ver su configuración?","entrar a ajustes, ver qué envía","select",["sí","parcialmente","no",NS]],
+["actualizaciones","¿Recibe actualizaciones?","¿el fabricante sigue dándole soporte?","select",["sí","no","ya no","nunca ha recibido",NS]],
+["anio","Año en que llegó a la casa","","number"],
+["cuenta_sistema","¿Qué cuenta hay que tener para que el aparato arranque?","la del sistema: la que pide al encenderlo o configurarlo, no las apps que se le instalan después","platsel"],
+["como_llego","Cómo llegó a quien lo usa","la trayectoria del aparato, no la compra","select",["comprado nuevo para quien lo usa","comprado usado","heredado de otro habitante de la casa","heredado de alguien de fuera","regalo","lo dio el trabajo o la escuela","lo dio el proveedor",NS]],
+["usuario_anterior","Quién lo usaba antes","","select",["adulto 1","adulto 2","adulto 3","menor","alguien de fuera del hogar",NS],SEG],
+["se_borro","¿Se borró al cambiar de manos?","¿se restableció de fábrica?","select",["sí, restablecido de fábrica","se borró a medias","no: quedó la sesión anterior",NS],SEG],
+["cuenta_arrastrada","¿Qué cuenta quedó del dueño anterior?","si quedó alguna sesión abierta","platsel",null,SEG],
+["destino","El día que lo cambien por otro, ¿qué harán con este?","qué suele pasar en esta casa con los aparatos que se jubilan","select",["se quedará en uso aquí","pasará a otra persona de la casa","se dará o venderá a alguien de fuera","se guardará en un cajón","se tirará o se llevará a reciclaje","se devolverá al proveedor",NS]],
+["notas","Notas","","text"]];
+function renderDevs(){
+ for(const grp of [["entrada","#devs_entrada"],["memoria","#devs"],["router","#devs_router"]]){
+  const [og,sl]=grp; const list=D.devs.filter(d=>d.origen===og);
+  $(sl).innerHTML=list.length?list.map(d=>{const i=D.devs.indexOf(d);
+  return `<div class="card"><h3><span>${d.id} · ${esc(d.nombre||"sin nombre")}</span><button class="del" onclick="D.devs.splice(${i},1);save();render()">quitar</button></h3>
+  <div class="grid">`+DEVF.filter(f=>!f[5]||f[5](d)).map(f=>{const[k,lab,h,t,o]=f;const v=d[k]||"";
+   let inp;
+   if(t==="famsel")inp=sel(v,[""].concat(FAM.map(x=>[x,x+" — "+FAMD[x]])),`set('devs.${i}.familia',this.value)`);
+   else if(t==="platsel")inp=sel(v,["","ninguna"].concat(D.plats.map(p=>[p.id,p.id+" · "+p.plataforma])).concat([NS]),`set('devs.${i}.${k}',this.value)`);
+   else if(t==="select")inp=sel(v,[""].concat(o),`set('devs.${i}.${k}',this.value)`);
+   else inp=`<input type="${t}" value="${esc(v)}" oninput="D.devs[${i}].${k}=this.value;save()">`;
+   return `<div><label>${lab}${h?`<span class="hint">${h}</span>`:""}</label>${inp}</div>`}).join("")+
+  `</div>`+(d.familia&&d.familia!=="INFRA"?cuentasDeDispositivo(d,i):"")+
+  `<label style="margin-top:9px">Sensores que tiene<span class="hint">lo que sepas; «no sé» también es una respuesta</span></label>
+   <div class="grid">`+SENS.map(s=>`<div><label>${s}<span class="hint">${SENSH[s]}</span></label>`+sel(d.sensores[s]||"",["","s\u00ed","no",NS],`set('devs.${i}.sensores.${s}',this.value)`)+`</div>`).join("")+`</div></div>`}).join("")
+  :`<p class="sub">Todavía no hay registros.</p>`;}
+ const av=$("#aviso_infra");
+ if(av)av.innerHTML=(D.ctx.internet_fijo==="s\u00ed"&&!D.devs.some(d=>d.familia==="INFRA"))?`<div class="note" style="background:#fdecec;border-color:#f0b7b7"><b>Falta el equipo del proveedor.</b> Declaraste internet fijo y todav\u00eda no hay ning\u00fan equipo de entrada.</div>`:"";
+ $("#rtab").innerHTML=D.devs.filter(d=>d.origen==="memoria").map(d=>{const i=D.devs.indexOf(d);
+  return `<tr><td>${d.id}</td><td>${esc(d.nombre)}</td><td>`+sel(d.visto_en_router||"",["","sí","no",NS],`set('devs.${i}.visto_en_router',this.value)`)+`</td></tr>`}).join("")||`<tr><td colspan="3" class="sub">Captura primero el paso 1.</td></tr>`;}
+
+
+/* ---------- plataformas ---------- */
+function addPlat(id,nombre){const n=id||("P"+String(D.plats.length+1).padStart(2,"0"));
+ D.plats.push({id:n,plataforma:nombre||"",usa:"",cuentas:[],accede_mediante:"",telefono_vinculado:"",linea_respaldo:"",metodo_respaldo:"",estado:"",dispositivos:"",notas:""});save();render();}
+function initPlats(){if(D.plats.length)return;PLAT.forEach(p=>addPlat(p[0],p[1]));}
+function renderPlats(){
+ const lineOpts=["",...D.lines.map(l=>[l.id,l.id+" · "+(l.compania||"sin compañía")]),"ninguna",NS];
+ const platOpts=p=>["",...D.plats.filter(q=>q.id!==p.id).map(q=>[q.id,q.id+" · "+q.plataforma]),"ninguna: entro directo",NS];
+ const devOpts=D.devs.filter(d=>d.familia!=="INFRA").map(d=>d.id+" · "+(d.nombre||"sin nombre"));
+ $("#plats").innerHTML=D.plats.map((p,i)=>{
+  const usa=p.usa==="sí";
+  return `<div class="card"><h3><span>${p.id} · ${esc(p.plataforma)||"nueva"}</span>
+   <span>`+sel(p.usa||"",["","sí","no",NS],`set('plats.${i}.usa',this.value)`,'style="width:auto;display:inline-block"')+
+   ` <button class="del" onclick="D.plats.splice(${i},1);save();render()">quitar</button></span></h3>`+
+  (p.plataforma?"":`<div style="margin-bottom:8px"><label>Nombre de la plataforma</label><input value="${esc(p.plataforma)}" oninput="D.plats[${i}].plataforma=this.value;save()"></div>`)+
+  (!usa?`<p class="sub" style="margin:0">Marcada como no usada: no se piden más datos.</p>`:
+  `<div class="grid">
+   <div><label>Cómo entras<span class="hint">¿usas otra cuenta como puerta?</span></label>${sel(p.accede_mediante,platOpts(p),`set('plats.${i}.accede_mediante',this.value)`)}</div>
+   <div><label>Qué línea la respalda<span class="hint">a cuál llegaría el código de recuperación</span></label>${sel(p.linea_respaldo,lineOpts,`set('plats.${i}.linea_respaldo',this.value)`)}${aterriza(p.linea_respaldo)}</div>
+   <div><label>Otro método de respaldo</label>${sel(p.metodo_respaldo,["","correo alterno","aplicación de códigos","llave física","códigos impresos","ninguno",NS],`set('plats.${i}.metodo_respaldo',this.value)`)}</div>
+   <div><label>Estado de uso</label>${sel(p.estado,["","activa: uso diario","activa: uso ocasional","latente: sesión abierta sin uso","olvidada: no sé si sigue viva",NS],`set('plats.${i}.estado',this.value)`)}</div>
+  </div>
+  <label style="margin-top:9px">Cuentas en esta plataforma<span class="hint">una por cada cuenta distinta, y para cada una, en qué aparatos está la sesión iniciada</span></label>`+
+  (p.cuentas.length?p.cuentas.map((c,j)=>`<div class="card" style="background:#fafafc;margin-bottom:8px">
+   <h3 style="font-size:13px"><span>Cuenta ${j+1}</span><button class="del" onclick="D.plats[${i}].cuentas.splice(${j},1);save();render()">quitar</button></h3>
+   <div class="grid">
+    <div><label>Etiqueta<span class="hint">sin correos</span></label><input value="${esc(c.etiqueta)}" oninput="D.plats[${i}].cuentas[${j}].etiqueta=this.value;save()" placeholder="personal, trabajo, familiar"></div>
+    <div><label>De quién es</label>${sel(c.rol,["","adulto 1","adulto 2","menor","del hogar","del trabajo",NS],`set('plats.${i}.cuentas.${j}.rol',this.value)`)}</div>
+    <div><label>¿Alguien que no vive aquí puede entrar a esta cuenta?</label>${sel(c.fuera,["","sí","no",NS],`set('plats.${i}.cuentas.${j}.fuera',this.value)`)}</div>
+   </div>
+   <label style="margin-top:9px">¿En qué aparatos está iniciada <i>esta</i> sesión?<span class="hint">marca todos los que apliquen</span></label>
+   <div class="chips">`+(devOpts.length?devOpts.map(o=>{const id=o.split(" · ")[0];const on=(c.disp||"").split(";").map(s=>s.trim()).includes(id);
+    return `<span class="chip ${on?"on":""}" onclick="togCta(${i},${j},'${id}')">${esc(o)}</span>`}).join(""):`<span class="sub">Captura antes los dispositivos.</span>`)+`</div>
+   </div>`).join(""):`<p class="sub" style="margin:4px 0">Sin cuentas registradas. Añade una por cada cuenta distinta: así se ve si tres cuentas son de tres personas o tres usos de una.</p>`)+
+  `<button class="act sec" style="margin-top:3px" onclick="D.plats[${i}].cuentas.push({etiqueta:'',rol:'',fuera:'',disp:''});save();render()">+ cuenta</button>`)+
+  `</div>`}).join("");}
+
+function cuentasDeDispositivo(d,i){
+ const en=[],libres=[];
+ D.plats.forEach((p,pi)=>{if(p.usa==="no")return;
+  (p.cuentas||[]).forEach((c,j)=>{const lab=p.id+" c"+(j+1)+" · "+(p.plataforma||"").split(" (")[0].trim()+(c.etiqueta?" «"+c.etiqueta+"»":"")+(c.rol?" · "+c.rol:"");
+   const on=(c.disp||"").split(";").map(s=>s.trim()).includes(d.id);
+   (on?en:libres).push({pi:pi,j:j,lab:lab})})});
+ const nuevas=D.plats.map((p,pi)=>({pi:pi,lab:p.id+" · "+(p.plataforma||"sin nombre").split(" (")[0].trim()})).filter(x=>D.plats[x.pi].usa!=="no");
+ return `<label style="margin-top:11px">Cuentas abiertas en este aparato <b>(${en.length})</b><span class="hint">con el aparato en la mano: ¿qué sesiones están iniciadas <i>aquí</i>? No todas las de la casa</span></label>
+  <div class="chips">`+(en.length?en.map(x=>`<span class="chip on" onclick="togCta(${x.pi},${x.j},'${d.id}')" title="quitar">${esc(x.lab)} ×</span>`).join(""):`<span class="sub">Ninguna declarada todav\u00eda.</span>`)+`</div>
+  <div style="display:flex;gap:7px;margin-top:7px;flex-wrap:wrap">
+   <select class="s" style="flex:1;min-width:230px" onchange="addCtaDev(${i},this.value);this.value=''">
+    <option value="">+ añadir una cuenta a este aparato…</option>
+    ${libres.length?`<optgroup label="cuentas ya registradas">`+libres.map(x=>`<option value="${x.pi}|${x.j}">${esc(x.lab)}</option>`).join("")+`</optgroup>`:""}
+    <optgroup label="crear una cuenta nueva en…">${nuevas.map(x=>`<option value="${x.pi}|new">${esc(x.lab)} — cuenta nueva</option>`).join("")}</optgroup>
+   </select></div>`;}
+function addCtaDev(i,val){if(!val)return;const d=D.devs[i];const[pi,j]=val.split("|");const p=D.plats[+pi];
+ if(p.usa!=="s\u00ed")p.usa="s\u00ed";
+ if(j==="new"){p.cuentas.push({etiqueta:"",rol:"",fuera:"",disp:d.id});save();render();return}
+ togCta(+pi,+j,d.id);}
+function togCta(i,j,id){const c=D.plats[i].cuentas[j];const a=(c.disp||"").split(";").map(s=>s.trim()).filter(Boolean);
+ const k=a.indexOf(id);k<0?a.push(id):a.splice(k,1);c.disp=a.join("; ");save();render();}
+function sesiones(){const m={};D.plats.filter(p=>p.usa==="s\u00ed").forEach(p=>p.cuentas.forEach(c=>(c.disp||"").split(";").map(s=>s.trim()).filter(Boolean).forEach(id=>{(m[id]=m[id]||new Set()).add(p.id)})));return m;}
+
+/* ---------- líneas ---------- */
+function addLine(){D.lines.push({id:"L"+String(D.lines.length+1).padStart(2,"0"),compania:"",red:"",modalidad:"",titular:"",usuario:"",recuperacion:"",anclaje:"",antiguedad:"",notas:""});save();render();}
+const LINF=[["compania","Compañía","la que factura","text"],
+["red","¿Red propia u operador virtual?","","select",["red propia","operador virtual","no se sabe"]],
+["modalidad","Modalidad","","select",["prepago","pospago","incluida en un paquete",NS]],
+["titular","A nombre de quién está","rol","select",["adulto 1","adulto 2","otra persona","una empresa",NS]],
+["usuario","Quién la usa","","select",["adulto 1","adulto 2","menor","compartida","nadie"]],
+["dispositivo","¿En qué aparato está esta línea?","el teléfono donde aterriza: ahí llegan sus códigos","devsel"],
+["recuperacion","¿Recupera cuentas?","¿llegan a ella códigos de verificación?","select",["sí","no",NS]],
+["anclaje","¿Comparte internet por anclaje?","","select",["sí","no",NS]],
+["origen_linea","¿Este número fue de alguien más antes?","dentro o fuera del hogar","select",["no: se contrató nuevo","era de otro habitante de la casa","era de alguien de fuera",NS]],
+["antiguedad","Años con este número","","number"],
+["notas","Notas","","text"]];
+function aterriza(lid){if(!lid||!/^L\d/.test(lid))return "";const l=D.lines.find(x=>x.id===lid);if(!l)return "";
+ const d=D.devs.find(x=>x.id===l.dispositivo);
+ return `<span class="hint" style="display:block;margin-top:3px">→ aterriza en ${d?esc(d.id+" · "+(d.nombre||"sin nombre")):"<i>aparato sin declarar</i>"}${l.usuario?", que usa "+esc(l.usuario):""}</span>`;}
+function renderLines(){$("#lines").innerHTML=D.lines.length?D.lines.map((l,i)=>
+ `<div class="card"><h3><span>${l.id} · ${esc(l.compania||"sin compañía")}</span><button class="del" onclick="D.lines.splice(${i},1);save();render()">quitar</button></h3><div class="grid">`+
+ LINF.map(f=>{const[k,lab,h,t,o]=f;const v=l[k]||"";
+  const inp=t==="devsel"?sel(v,[""].concat(D.devs.filter(x=>x.familia!=="INFRA").map(x=>[x.id,x.id+" · "+(x.nombre||"sin nombre")])).concat(["ninguno: es una línea sin aparato fijo",NS]),`set('lines.${i}.${k}',this.value)`)
+   :t==="select"?sel(v,[""].concat(o),`set('lines.${i}.${k}',this.value)`):`<input type="${t}" value="${esc(v)}" oninput="D.lines[${i}].${k}=this.value;save()">`;
+  return `<div><label>${lab}${h?`<span class="hint">${h}</span>`:""}</label>${inp}</div>`}).join("")+`</div></div>`).join("")
+ :`<p class="sub">Todavía no hay líneas. Añade también las que casi no se usan.</p>`;}
+
+/* ---------- preguntas ---------- */
+function autoQ(){const q=[];
+ D.devs.forEach(d=>DEVF.filter(f=>!f[5]||f[5](d)).forEach(f=>{if(d[f[0]]===NS)q.push({ref:d.id+" "+(d.nombre||""),campo:f[1]})}));
+ D.devs.forEach(d=>{SENS.forEach(s=>{if(d.sensores[s]===NS)q.push({ref:d.id+" "+(d.nombre||""),campo:"Sensor: "+s})});if(d.visto_en_router===NS)q.push({ref:d.id,campo:"¿Aparece en el enrutador?"})});
+ D.plats.forEach(p=>{if(p.usa===NS)q.push({ref:p.id+" "+p.plataforma,campo:"¿Se usa?"});
+  ["accede_mediante","linea_respaldo","metodo_respaldo","estado"].forEach(k=>{if(p[k]===NS)q.push({ref:p.id+" "+p.plataforma,campo:k})});
+  p.cuentas.forEach((c,j)=>{if(c.fuera===NS)q.push({ref:p.id+" cuenta "+(j+1),campo:"¿Compartida fuera del hogar?"});if(c.rol===NS)q.push({ref:p.id+" cuenta "+(j+1),campo:"De quién es"})})});
+ D.lines.forEach(l=>LINF.forEach(f=>{if(l[f[0]]===NS)q.push({ref:l.id+" "+(l.compania||""),campo:f[1]})}));
+ D.devs.filter(d=>d.origen==="router").forEach(d=>q.push({ref:d.id,campo:"Cliente no reconocido en el enrutador"}));
+ return q;}
+function renderQ(){const q=autoQ();
+ D.qauto=D.qauto||{};
+ $("#qauto").innerHTML=`<div class="card"><h3>Generadas automáticamente (${q.length})</h3>`+
+ (q.length?`<table><thead><tr><th>Se refiere a</th><th>Campo</th><th>¿Por qué no se sabe?</th></tr></thead><tbody>`+
+ q.map((x,i)=>{const k=x.ref+"|"+x.campo;return `<tr><td>${esc(x.ref)}</td><td>${esc(x.campo)}</td>
+  <td>${sel((D.qauto[k]||{}).motivo||"",["","el objeto no permite inspección","no lo he mirado todavía","depende de otra persona","no entiendo qué significa","nadie en la casa lo sabe"],`D.qauto['${k}']={motivo:this.value};save();render()`)}</td></tr>`}).join("")+`</tbody></table>`
+ :`<p class="sub" style="margin:0">Ninguna por ahora. Si el censo termina sin un solo «no sé», conviene desconfiar: casi siempre significa que se respondió por suposición.</p>`)+`</div>`;
+ $("#qman").innerHTML=D.qman.map((x,i)=>`<div style="display:flex;gap:7px;margin-bottom:6px"><input value="${esc(x)}" oninput="D.qman[${i}]=this.value;save()" placeholder="¿Qué transmite este objeto cuando nadie lo usa?"><button class="del" onclick="D.qman.splice(${i},1);save();render()">×</button></div>`).join("");}
+function addQ(){D.qman.push("");save();render();}
+
+/* ---------- índices ---------- */
+function cuTot(){return D.plats.filter(p=>p.usa==="s\u00ed").reduce((a,p)=>a+(p.cuentas||[]).filter(c=>(c.disp||"").trim()).length,0);}
+function indices(){const dv=D.devs,n=dv.length;
+ const us=D.plats.filter(p=>p.usa==="sí"),nu=us.length;
+ const cu=us.flatMap(p=>p.cuentas);
+ const puertas={};us.forEach(p=>{if(p.accede_mediante&&/^P\d/.test(p.accede_mediante))puertas[p.accede_mediante]=(puertas[p.accede_mediante]||0)+1});
+ const top=Object.entries(puertas).sort((a,b)=>b[1]-a[1])[0];
+ const rec=D.lines.filter(l=>l.recuperacion==="sí");
+ const pct=(a,b)=>b?Math.round(100*a/b)+" %":"—";
+ const nsCount=()=>{let c=0,t=0;
+  const chk=v=>{t++;if(v===NS)c++};
+  dv.forEach(d=>{DEVF.filter(f=>!f[5]||f[5](d)).forEach(f=>chk(d[f[0]]));chk(d.visto_en_router);SENS.forEach(s=>chk(d.sensores[s]))});
+  us.forEach(p=>{["accede_mediante","linea_respaldo","metodo_respaldo","estado"].forEach(k=>chk(p[k]));p.cuentas.forEach(cc=>{chk(cc.rol);chk(cc.fuera)})});
+  D.lines.forEach(l=>LINF.forEach(f=>chk(l[f[0]])));
+  return [c,t]};
+ const[nsc,nst]=nsCount();
+ return [
+ {k:"Densidad de conexión",v:D.ctx.habitantes?(n/D.ctx.habitantes).toFixed(2):"—",d:n+" dispositivos / "+(D.ctx.habitantes||"?")+" habitantes"},
+ {k:"Opacidad declarada",v:pct(dv.filter(d=>d.inspeccionar==="no").length,n),d:dv.filter(d=>d.inspeccionar==="no").length+" de "+n+" no inspeccionables"},
+ {k:"Opacidad no sabida",v:pct(dv.filter(d=>d.inspeccionar===NS).length,n),d:dv.filter(d=>d.inspeccionar===NS).length+" de "+n+" sin saber si se pueden inspeccionar"},
+ {k:"Porosidad",v:pct(cu.filter(c=>c.fuera==="sí").length,cu.length),d:cu.filter(c=>c.fuera==="sí").length+" de "+cu.length+" cuentas compartidas fuera"},
+ {k:"Concentración",v:top?pct(top[1],nu):"—",d:top?top[1]+" de "+nu+" plataformas dependen de "+top[0]:"sin plataforma puerta"},
+ {k:"Permeabilidad institucional",v:pct(dv.filter(d=>["del trabajo o la escuela","rentado o del proveedor"].includes(d.propiedad)).length,n),d:"equipos de terceros dentro de la casa"},
+ {k:"Precariedad de identidad",v:pct(rec.filter(l=>l.modalidad==="prepago").length,rec.length),d:rec.length+(rec.length===1?" línea recupera cuentas":" líneas recuperan cuentas")},
+ {k:"Titularidad externa",v:pct(D.lines.filter(l=>["otra persona","una empresa"].includes(l.titular)).length,D.lines.length),d:"líneas a nombre de alguien de fuera del hogar"},
+ {k:"Concentración de titularidad",v:(()=>{const c={};D.lines.forEach(l=>{if(l.titular)c[l.titular]=(c[l.titular]||0)+1});const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?pct(t[1],D.lines.length):"—"})(),d:(()=>{const c={};D.lines.forEach(l=>{if(l.titular)c[l.titular]=(c[l.titular]||0)+1});const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?"líneas a nombre de "+t[0]:"sin titulares"})()},
+ {k:"Disociación contractual",v:pct(D.lines.filter(l=>l.titular&&l.usuario&&l.titular!==l.usuario).length,D.lines.length),d:"líneas donde quien firma no es quien usa"},
+ {k:"Disociación de recuperación",v:(()=>{const r=us.filter(p=>/^L\d/.test(p.linea_respaldo||"")&&p.cuentas.some(c=>c.rol&&c.rol!==NS));
+  const m=r.filter(p=>{const l=D.lines.find(x=>x.id===p.linea_respaldo);if(!l||!l.usuario)return false;return p.cuentas.some(c=>c.rol&&c.rol!==NS&&!["del hogar","del trabajo"].includes(c.rol)&&c.rol!==l.usuario)});
+  return pct(m.length,r.length)})(),d:"cuentas cuyo código aterriza en el teléfono de otra persona"},
+ {k:"Alcance medio de cuenta",v:(()=>{const c=cu.filter(x=>(x.disp||"").trim());return c.length?(c.reduce((a,x)=>a+x.disp.split(";").filter(s=>s.trim()).length,0)/c.length).toFixed(1):"—"})(),d:"aparatos por cuenta con sesión iniciada"},
+ {k:"Aparatos multiplataforma",v:(()=>{const m=sesiones();const k=Object.values(m).filter(s=>s.size>=3).length;return pct(k,n)})(),d:"aparatos con sesiones de 3 o más plataformas distintas"},
+ {k:"Aparatos sin sesión declarada",v:(()=>{const m=sesiones(),e=dv.filter(d=>d.familia!=="INFRA");return pct(e.filter(d=>!m[d.id]).length,e.length)})(),d:"ninguna cuenta los reclama (sin contar el equipo de entrada)"},
+ {k:"Saturación de sesiones",v:(()=>{const e=dv.filter(d=>d.familia!=="INFRA");const cc=cu.filter(c=>(c.disp||"").trim());
+  return e.length<2?"—":pct(cc.filter(c=>c.disp.split(";").filter(s=>s.trim()).length>=e.length).length,cc.length)})(),d:"cuentas marcadas en todos los aparatos a la vez"},
+ {k:"Mediación por aplicación",v:pct(dv.filter(d=>d.interfaz==="solo desde una aplicación").length,n),d:"dispositivos que solo se operan desde una app"},
+ {k:"Herencia doméstica",v:pct(dv.filter(d=>(d.como_llego||"").startsWith("heredado")||d.como_llego==="comprado usado").length,n),d:dv.filter(d=>(d.como_llego||"").startsWith("heredado")).length+" heredado(s), "+dv.filter(d=>d.como_llego==="comprado usado").length+" comprado(s) usado(s)"},
+ {k:"Arrastre de cuentas",v:(()=>{const h=dv.filter(d=>d.como_llego&&!d.como_llego.startsWith("comprado nuevo")&&d.como_llego!==NS);return pct(h.filter(d=>["se borr\u00f3 a medias","no: qued\u00f3 la sesi\u00f3n anterior"].includes(d.se_borro)||/^P\d/.test(d.cuenta_arrastrada||"")).length,h.length)})(),d:"aparatos de segunda mano que conservan algo del dueño anterior"},
+ {k:"Profundidad de cadena",v:(()=>{const p=cadena();return p.len?p.len+" salto(s)":"—"})(),d:(()=>{const p=cadena();return p.ruta.length?p.ruta.join(" \u2192 "):"sin cadena de puertas"})()},
+ {k:"Proporción de «no sé»",v:pct(nsc,nst),d:nsc+" de "+nst+" celdas · calidad del censo"}];}
+function cadena(){/* ruta más larga de puertas: A abre B abre C… */
+ const by={};D.plats.forEach(p=>by[p.id]=p);
+ let best={len:0,ruta:[]};
+ D.plats.filter(p=>p.usa==="s\u00ed").forEach(p=>{const r=[p.id];let cur=p,gu=0;
+  while(cur&&/^P\d/.test(cur.accede_mediante)&&gu++<20){const nx=by[cur.accede_mediante];if(!nx||r.includes(nx.id))break;r.unshift(nx.id);cur=nx}
+  if(r.length-1>best.len)best={len:r.length-1,ruta:r}});
+ return best;}
+function coherencia(){const a=[],dv=D.devs,us=D.plats.filter(p=>p.usa==="s\u00ed");
+ const usadas=us.map(p=>p.id);
+ const conflicto=dv.filter(d=>/^P\d/.test(d.plataforma_req)&&!usadas.includes(d.plataforma_req));
+ if(conflicto.length)a.push(conflicto.map(d=>d.id+" requiere "+d.plataforma_req).join("; ")+": el dispositivo necesita una plataforma que el hogar marc\u00f3 como no usada. O hay una cuenta que no se ha registrado, o el dispositivo funciona con otra.");
+ const ses=sesiones();
+ const eq=dv.filter(d=>d.familia&&d.familia!=="INFRA");
+ if(eq.length>1){const sat=[];D.plats.filter(p=>p.usa==="s\u00ed").forEach(p=>p.cuentas.forEach((c,j)=>{const k=(c.disp||"").split(";").map(s=>s.trim()).filter(Boolean);if(k.length>=eq.length)sat.push(p.id+" c"+(j+1))}));
+  if(sat.length>=Math.max(3,Math.ceil(cuTot()*0.6)))a.push(sat.length+" cuentas ("+sat.slice(0,6).join(", ")+(sat.length>6?"…":"")+") aparecen marcadas en todos los aparatos de la casa. Rev\u00edsalo aparato por aparato: «podr\u00eda entrar desde ah\u00ed» no es lo mismo que «la sesi\u00f3n est\u00e1 iniciada ah\u00ed». Si de verdad todas est\u00e1n en todos, es un hallazgo; si no, satura el grafo y lo vuelve ilegible.");}
+ const cs=dv.filter(d=>/^P\d/.test(d.cuenta_sistema||"")&&(D.plats.find(p=>p.id===d.cuenta_sistema)||{}).usa==="no");
+ if(cs.length)a.push(cs.map(d=>d.id).join(", ")+": arrancan con una cuenta de una plataforma marcada como no usada. O la plataforma s\u00ed se usa —aunque sea solo para que el aparato funcione— o la cuenta de sistema es otra.");
+ const nr=(D.ctx.habitantes_roles||"").match(/\d+/); const nh=parseInt(D.ctx.habitantes||"",10);
+ if(nr&&nh&&parseInt(nr[0],10)!==nh)a.push("El contexto dice "+nh+" habitantes y los roles mencionan "+nr[0]+". Corrige uno de los dos: el denominador de la densidad depende de eso.");
+ const pv=dv.filter(d=>["rentado o del proveedor","del trabajo o la escuela"].includes(d.propiedad)&&d.como_llego==="comprado nuevo para quien lo usa");
+ if(pv.length)pv.length&&a.push(pv.map(d=>d.id).join(", ")+": no son del hogar y a la vez dicen \u00abcomprado nuevo para quien lo usa\u00bb. Si lo dio el proveedor o el trabajo, elige esa opci\u00f3n.");
+ const inf=D.plats.filter(p=>p.usa==="s\u00ed").flatMap(p=>p.cuentas.map((c,j)=>({p:p,j:j,c:c}))).filter(x=>(x.c.disp||"").split(";").map(s=>s.trim()).some(id=>{const d=D.devs.find(y=>y.id===id);return d&&d.familia==="INFRA"}));
+ if(inf.length)a.push(inf.map(x=>x.p.id+" c"+(x.j+1)).join(", ")+": declaran sesi\u00f3n iniciada en el equipo de entrada. En un m\u00f3dem no se inicia sesi\u00f3n de una plataforma: desmarca esa casilla. Todo el tr\u00e1fico pasa por ah\u00ed, pero eso no es una sesi\u00f3n.");
+ const sl=D.lines.filter(l=>l.recuperacion==="s\u00ed"&&!l.dispositivo);
+ if(sl.length)a.push(sl.map(l=>l.id).join(", ")+": recuperan cuentas y no dicen en qu\u00e9 aparato est\u00e1n. Sin eso no se sabe a qu\u00e9 manos llega el c\u00f3digo.");
+ const bn=dv.filter(d=>d.familia==="INFRA"&&d.bandas==="dos redes: 2.4 GHz y 5 GHz");
+ if(bn.length&&dv.some(d=>d.familia&&d.familia!=="INFRA"&&!d.banda))a.push("El equipo de entrada publica dos redes y hay aparatos sin declarar por cu\u00e1l se conectan. La banda importa: casi todo lo IOT vive en 2.4 GHz.");
+ const hu=dv.filter(d=>/^P\d/.test(d.cuenta_sistema||"")&&!(ses[d.id]||new Set()).has(d.cuenta_sistema));
+ if(hu.length)a.push(hu.map(d=>d.id).join(", ")+": su cuenta de sistema no aparece entre las sesiones de esa plataforma. Si el aparato arranca con ella, alguna cuenta de esa plataforma deber\u00eda marcarlo.");
+ const huer=dv.filter(d=>!ses[d.id]&&d.funciona_sin_internet!=="s\u00ed");
+ if(huer.length)a.push(huer.map(d=>d.id).join(", ")+": necesitan internet y ninguna cuenta declara sesi\u00f3n en ellos. O falta marcarlos, o funcionan con una cuenta que no est\u00e1 en la lista.");
+ const her=dv.filter(d=>(d.como_llego||"").startsWith("heredado")||d.como_llego==="comprado usado");
+ if(her.some(d=>!d.se_borro))a.push(her.filter(d=>!d.se_borro).map(d=>d.id).join(", ")+": lleg\u00f3 de segunda mano y no se indic\u00f3 si se borr\u00f3. Es la pregunta que decide si el aparato arrastra la identidad de su due\u00f1o anterior.");
+ if(D.lines.some(l=>l.origen_linea==="era de otro habitante de la casa"||l.origen_linea==="era de alguien de fuera"))a.push("Hay al menos un n\u00famero que fue de otra persona: revisa si sigue recuperando cuentas que ya no son de quien lo usa.");
+ const sinSens=dv.filter(d=>SENS.every(s=>!d.sensores[s]));
+ if(sinSens.length)a.push(sinSens.map(d=>d.id).join(", ")+": sin ning\u00fan sensor contestado. Responde s\u00ed, no o \u00abno s\u00e9\u00bb para cada uno.");
+ if(D.lines.some(l=>["otra persona","una empresa"].includes(l.titular)&&l.recuperacion==="s\u00ed"))a.push("Una l\u00ednea a nombre de alguien de fuera del hogar recupera cuentas: an\u00f3talo en las preguntas abiertas, es un umbral de identidad que sale de la vivienda.");
+ if(D.ctx.internet_fijo==="s\u00ed"&&!dv.some(d=>d.familia==="INFRA"))a.push("Hay internet fijo declarado y ning\u00fan dispositivo INFRA: falta el m\u00f3dem o enrutador del proveedor. Es el objeto que materialmente sostiene la frontera del hogar.");
+ const _p18=D.plats.find(p=>p.id==="P18");
+ if(D.ctx.proveedor&&_p18&&!_p18.usa)a.push("Hay proveedor de internet ("+D.ctx.proveedor+") y P18 no est\u00e1 marcada.");
+ const _p19=D.plats.find(p=>p.id==="P19");
+ if(D.lines.some(l=>l.compania)&&_p19&&!_p19.usa)a.push("Hay l\u00ednea telef\u00f3nica y P19 no est\u00e1 marcada.");
+ const vac=us.filter(p=>!p.cuentas.length);
+ if(vac.length)a.push(vac.map(p=>p.id).join(", ")+": marcadas como usadas sin ninguna cuenta registrada. El denominador de porosidad queda descuadrado.");
+ const roles=new Set(us.flatMap(p=>p.cuentas.map(c=>c.rol)).concat(dv.map(d=>d.usuario)).filter(Boolean));
+ if((D.ctx.habitantes_roles||"").toLowerCase().includes("adulto")&&!(D.ctx.habitantes_roles||"").toLowerCase().includes("menor")&&roles.has("menor"))a.push("El contexto no menciona ning\u00fan menor y hay registros con rol \u00abmenor\u00bb.");
+ const h=parseInt(D.ctx.habitantes||0);
+ if(h&&dv.length&&dv.length<h)a.push("Hay "+h+" habitantes y solo "+dv.length+" dispositivos: revisa si falta alguno.");
+ const sinMarcar=D.plats.filter(p=>!p.usa).length;
+ if(sinMarcar)a.push(sinMarcar+" plataforma(s) sin marcar. Marcar \u00abno\u00bb tambi\u00e9n es un dato: distingue lo que no se usa de lo que no se revis\u00f3.");
+ return a;}
+function renderChecks(){try{const a=coherencia();
+ $("#checks").innerHTML=a.length?`<div class="note"><b>Revisi\u00f3n de coherencia (${a.length})</b><ul style="margin:7px 0 0;padding-left:18px">`+a.map(x=>`<li>${esc(x)}</li>`).join("")+`</ul><p style="margin:8px 0 0;font-size:12.5px">No bloquean la exportaci\u00f3n: son avisos.</p></div>`
+ :`<div class="note" style="background:#eef7ee;border-color:#bcd9bc"><b>Sin avisos de coherencia.</b></div>`;}
+ catch(e){$("#checks").innerHTML=`<div class="note" style="background:#fdecec;border-color:#f0b7b7"><b>La revisi\u00f3n de coherencia no pudo ejecutarse.</b> ${esc(e.message)}. Exporta el JSON igual: los datos est\u00e1n completos.</div>`;}}
+function renderKPI(){const I=indices();
+ $("#kpi").innerHTML=I.map(x=>`<div><b>${x.v}</b>${x.k}<span>${esc(x.d)}</span></div>`).join("");
+ const dv=D.devs,us=D.plats.filter(p=>p.usa==="sí");
+ const mem=dv.filter(d=>d.origen==="memoria"),noR=mem.filter(d=>d.visto_en_router==="no").length,solo=dv.filter(d=>d.origen==="router").length;
+ const rows=[
+ ["Desfase de inventario",`${solo} cliente(s) solo en el enrutador; ${noR} recordado(s) que no aparecen`,"registrado"],
+ ["Anclaje sin sujeto",dv.filter(d=>d.usuario==="nadie: opera solo").length+" dispositivo(s) que nadie opera","registrado"],
+ ["Conectividad heredada",dv.filter(d=>d.familia==="ELECTRO").length+" objeto(s) que existían antes de conectarse","registrado"],
+ ["Micrófonos opacos",dv.filter(d=>d.sensores["micrófono"]==="s\u00ed"&&d.inspeccionar==="no").length+" con micrófono y sin inspección","registrado"],
+ ["Cámaras sin actualizaciones",dv.filter(d=>d.sensores["cámara"]==="s\u00ed"&&["no","ya no","nunca ha recibido"].includes(d.actualizaciones)).length+" dispositivo(s) que ven y no reciben soporte","registrado"],
+ ["Dependencia de una línea",(()=>{const c={};us.forEach(p=>{if(/^L\d/.test(p.linea_respaldo))c[p.linea_respaldo]=(c[p.linea_respaldo]||0)+1});const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?`${t[0]} respalda ${t[1]} plataforma(s)`:"sin respaldo telefónico declarado"})(),"registrado"],
+ ["Soporte vencido",dv.filter(d=>["no","ya no","nunca ha recibido"].includes(d.actualizaciones)).length+" dispositivo(s) sin actualizaciones","registrado"]];
+ $("#perfil").innerHTML=`<table><thead><tr><th>Lectura</th><th>Valor</th><th>Estatus</th></tr></thead><tbody>`+
+ rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><span class="st">${r[2]}</span></td></tr>`).join("")+`</tbody></table>
+ <p class="sub" style="margin:10px 0 0">Ninguna cifra de esta tabla autoriza porcentajes sobre ninguna población: un hogar es un caso.</p>`;}
+
+/* ---------- exportación ---------- */
+function dl(name,txt,mime){const b=new Blob([txt],{type:mime||"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();}
+function exportJSON(){const o={instrumento:"Censo EGHD v2.7",exportado:new Date().toISOString(),contexto:D.ctx,dispositivos:D.devs,plataformas:D.plats,lineas:D.lines,preguntas_automaticas:autoQ().map(q=>({...q,motivo:(D.qauto[q.ref+"|"+q.campo]||{}).motivo||""})),preguntas_propias:D.qman,indices:indices()};
+ dl((D.ctx.hogar_id||"censo")+"_EGHD_v21.json",JSON.stringify(o,null,2),"application/json");}
+function csv(rows){return "\uFEFF"+rows.map(r=>r.map(c=>`"${String(c==null?"":c).replace(/"/g,'""')}"`).join(",")).join("\n");}
+function exportCSV(){const h=D.ctx.hogar_id||"censo";
+ const dk=["id","origen","nombre","familia","ubicacion","visto_en_router","funciona_sin_internet","propiedad","usuario","interfaz","inspeccionar","actualizaciones","anio","plataforma_req","sensores","notas"];
+ dl(h+"_A_dispositivos.csv",csv([dk].concat(D.devs.map(d=>dk.map(k=>k==="sensores"?SENS.map(s=>s+":"+(d.sensores[s]||"")).join("; "):d[k])))),"text/csv");
+ const pk=["id","plataforma","usa","accede_mediante","telefono_vinculado","linea_respaldo","metodo_respaldo","estado","dispositivos","num_cuentas","cuentas_detalle"];
+ dl(h+"_B_plataformas.csv",csv([pk].concat(D.plats.map(p=>pk.map(k=>k==="num_cuentas"?p.cuentas.length:k==="cuentas_detalle"?p.cuentas.map(c=>`${c.etiqueta}/${c.rol}/fuera:${c.fuera}`).join(" | "):p[k])))),"text/csv");
+ const lk=["id","compania","red","modalidad","titular","usuario","recuperacion","anclaje","antiguedad","notas"];
+ dl(h+"_C_lineas.csv",csv([lk].concat(D.lines.map(l=>lk.map(k=>l[k])))),"text/csv");
+ const q=autoQ();
+ dl(h+"_D_preguntas.csv",csv([["tipo","se_refiere_a","campo","motivo"]].concat(q.map(x=>["automática",x.ref,x.campo,(D.qauto[x.ref+"|"+x.campo]||{}).motivo||""])).concat(D.qman.map(x=>["propia","","",x]))),"text/csv");}
+function loadJSON(){$("#fin").click();}
+$("#fin").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result);D.ctx=o.contexto||{};D.devs=o.dispositivos||[];D.plats=o.plataformas||[];D.lines=o.lineas||[];D.qman=o.preguntas_propias||[];migraSensores();migraCuentas();if(!D.plats.some(p=>p.id==="P20"))addPlat("P20","Fabricantes de dispositivos (app de la c\u00e1mara, del foco, del televisor)");D.qauto={};(o.preguntas_automaticas||[]).forEach(q=>{if(q.motivo)D.qauto[q.ref+"|"+q.campo]={motivo:q.motivo}});save();render();alert("Censo cargado.")}catch(x){alert("No se pudo leer el archivo.")}};
+ r.readAsText(f);});
+
+/* ---------- navegación ---------- */
+const SECS=[["sA","Antes de empezar"],["s0","0 · Contexto"],["se","1 · Punto de entrada"],["s1","2 · De memoria"],["s2","3 · Enrutador"],["s4","4 · Líneas"],["s3","5 · Plataformas"],["s5","6 · Preguntas"],["s6","7 · Resumen"]];
+function go(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===id));window.scrollTo(0,0);}
+$("#nav").innerHTML=SECS.map(s=>`<button data-s="${s[0]}" class="${s[0]==="sA"?"on":""}" onclick="go('${s[0]}')">${s[1]}</button>`).join("");
+
+function render(){renderCtx();renderDevs();renderPlats();renderLines();renderQ();renderKPI();renderChecks();}
+(function init(){const raw=localStorage.getItem(KEY);
+ if(raw){try{D=Object.assign(D,JSON.parse(raw))}catch(e){}}
+ D.qauto=D.qauto||{};
+ if(!D.lines.length)addLine();
+ initPlats();
+ if(!D.plats.some(p=>p.id==="P20"))addPlat("P20","Fabricantes de dispositivos (app de la cámara, del foco, del televisor)");
+ migraSensores();migraCuentas();
+ render();})();
+</script>
+</body>
+</html>
